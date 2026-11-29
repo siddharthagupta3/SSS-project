@@ -27,22 +27,30 @@ body {
 #root {
   min-height: 100dvh;
   background: linear-gradient(to bottom, #2d1057 0%, #1a0b2e 40%, #0d2318 75%, #0f2e2a 100%);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
 }
 
-/* Fix white flash on scroll */
-@keyframes preventFlash {
-  0% { opacity: 1; }
-  100% { opacity: 1; }
-}
-
-body * {
-  animation: preventFlash 0.1s linear;
+/* Fix white flash on scroll - Mobile optimization */
+html, body, #root {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  perspective: 1000;
 }
 
 /* Mobile specific improvements */
 @media (max-width: 640px) {
   body {
     font-size: 14px;
+  }
+  
+  html, body, #root {
+    -webkit-overflow-scrolling: auto;
   }
 }
 
