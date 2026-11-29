@@ -1,14 +1,44 @@
 {
-  "name": "sss-ecommerce-fullstack",
-  "version": "1.0.0",
-  "description": "Complete Production-Ready MERN E-Commerce Web Application with Razorpay and Admin Dashboard",
+  "name": "shopco-ecommerce",
+  "version": "2.0.0",
+  "description": "Production-Ready Full-Stack MERN E-Commerce Platform with Google OAuth, Razorpay Payments, Admin Dashboard, and Dark Glassmorphism UI",
+  "main": "index.js",
   "scripts": {
     "start:backend": "cd backend && npm run dev",
     "start:frontend": "cd frontend && npm run dev",
     "seed": "cd backend && npm run seed",
-    "build:frontend": "cd frontend && npm run build"
+    "build:frontend": "cd frontend && npm run build",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
   },
-  "keywords": ["mern", "ecommerce", "razorpay", "react", "node", "express", "mongodb"],
-  "author": "",
-  "license": "ISC"
+  "keywords": [
+    "mern",
+    "ecommerce",
+    "razorpay",
+    "react",
+    "node",
+    "express",
+    "mongodb",
+    "google-oauth",
+    "tailwindcss",
+    "vite",
+    "fullstack",
+    "payment-gateway",
+    "admin-dashboard",
+    "jwt-authentication",
+    "otp-verification"
+  ],
+  "author": "Siddhartha Gupta <siddharthagupta3@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddharthagupta3/SSS-project.git"
+  },
+  "bugs": {
+    "url": "https://github.com/siddharthagupta3/SSS-project/issues"
+  },
+  "homepage": "https://shopco.sbs",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
 }
