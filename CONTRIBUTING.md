@@ -105,7 +105,7 @@ Before submitting a PR, ensure:
 
 For questions or discussions, please open an issue or contact:
 
-- **Siddhartha Gupta** - siddharthagupta3@example.com
+- **Siddhartha Gupta** - siddharthagupta617@gmail.com
 - **LinkedIn** - https://www.linkedin.com/in/Siddharthagupta3
 
 ---

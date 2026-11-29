@@ -544,7 +544,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - 🌐 [Portfolio](https://Siddharthagupta.vercel.app)
 - 💼 [LinkedIn](https://www.linkedin.com/in/Siddharthagupta3)
 - 🐙 [GitHub](https://github.com/Siddharthagupta3)
-- 📧 [Email](mailto:siddharthagupta3@example.com)
+- 📧 [Email](mailto:siddharthagupta617@gmail.com)
 
 ---
 
