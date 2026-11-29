@@ -142,13 +142,6 @@ const HomePage = () => {
                 e.target.src = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop&q=100';
               }}
             />
-            <div className="absolute inset-0 rounded-2xl"
-              style={{ background: 'linear-gradient(to bottom, rgba(45,16,87,0.15) 0%, rgba(13,35,24,0.25) 100%)' }} />
-            <div className="absolute bottom-3 left-3 right-3 backdrop-blur-sm p-2.5 rounded-xl"
-              style={{ background: 'rgba(10,5,20,0.5)', border: '1px solid rgba(249,168,212,0.2)' }}>
-              <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: '#F9A8D4' }}>🔥 Exclusive Drop</span>
-              <p className="text-xs font-semibold text-white mt-0.5">Streetwear & Minimalist Essentials — 2026</p>
-            </div>
           </div>
 
           {/* RIGHT — fashion image (desktop/tablet only) */}
@@ -165,25 +158,18 @@ const HomePage = () => {
               <div className="absolute -inset-2 rounded-3xl pointer-events-none"
                 style={{ border: '1px solid rgba(249,168,212,0.2)' }} />
               <img
-                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&auto=format&fit=crop&q=80"
+                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200&auto=format&fit=crop&q=100"
                 alt="Premium fashion model"
                 className="relative w-full rounded-3xl object-cover shadow-2xl"
                 style={{
                   aspectRatio: '3/4',
                   maxHeight: 'calc(100dvh - 180px)',
-                  objectPosition: 'center top',
-                  boxShadow: '0 0 40px rgba(192,132,252,0.3), 0 0 80px rgba(13,35,24,0.2)'
+                  objectPosition: 'center top'
                 }}
                 onError={(e) => {
-                  e.target.src = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop&q=80';
+                  e.target.src = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop&q=100';
                 }}
               />
-              {/* Overlay badge */}
-              <div className="absolute bottom-5 left-5 right-5 backdrop-blur-md p-3 rounded-2xl"
-                style={{ background: 'rgba(10,5,20,0.75)', border: '1px solid rgba(249,168,212,0.2)' }}>
-                <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: PINK }}>🔥 Exclusive Drop</span>
-                <p className="text-xs font-semibold text-white mt-0.5">Streetwear &amp; Minimalist Essentials — 2026</p>
-              </div>
             </div>
           </div>
 
