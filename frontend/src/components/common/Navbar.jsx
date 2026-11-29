@@ -105,7 +105,7 @@ const Navbar = () => {
           <div className="flex min-w-0 items-center justify-start gap-2 sm:gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-white shadow-sm hover:border-white/50 hover:bg-white/25 active:scale-95 transition"
+              className="md:hidden flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-black shadow-sm hover:border-white/50 hover:bg-white/25 active:scale-95 transition"
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
             >
