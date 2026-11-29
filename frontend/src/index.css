@@ -29,6 +29,16 @@ body {
   background: linear-gradient(to bottom, #2d1057 0%, #1a0b2e 40%, #0d2318 75%, #0f2e2a 100%);
 }
 
+/* Fix white flash on scroll */
+@keyframes preventFlash {
+  0% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+body * {
+  animation: preventFlash 0.1s linear;
+}
+
 /* Mobile specific improvements */
 @media (max-width: 640px) {
   body {

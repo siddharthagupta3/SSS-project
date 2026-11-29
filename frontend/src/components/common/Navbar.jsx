@@ -105,7 +105,7 @@ const Navbar = () => {
           <div className="flex min-w-0 items-center justify-start gap-2 sm:gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-800 shadow-sm hover:border-black hover:bg-neutral-50 active:scale-95 transition"
+              className="md:hidden flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white shadow-sm hover:border-white/40 hover:bg-white/20 active:scale-95 transition"
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -386,6 +386,13 @@ const Navbar = () => {
               </Link>
               {isAuthenticated ? (
                 <div className="space-y-1">
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full rounded-xl px-3 py-3 text-left text-sm font-bold text-red-600 hover:bg-red-50"
+                  >
+                    Logout
+                  </button>
                   <Link
                     to={isAdmin ? '/admin/profile' : '/profile'}
                     onClick={() => setMobileMenuOpen(false)}
@@ -407,13 +414,6 @@ const Navbar = () => {
                   >
                     Wishlist
                   </Link>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full rounded-xl px-3 py-3 text-left text-sm font-bold text-red-600 hover:bg-red-50"
-                  >
-                    Logout
-                  </button>
                 </div>
               ) : (
                 <Link
