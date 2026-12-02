@@ -101,9 +101,10 @@ const RegisterPage = () => {
             }
           },
         });
+        const btnWidth = Math.max(200, Math.min(320, Math.floor(googleButtonRef.current.clientWidth || 260)));
         googleIdentity.renderButton(googleButtonRef.current, {
           type: 'standard', theme: 'outline', size: 'large',
-          text: 'signup_with', shape: 'pill', width: 320,
+          text: 'signup_with', shape: 'pill', width: btnWidth,
         });
       })
       .catch((err) => setError(err.message));
@@ -112,7 +113,7 @@ const RegisterPage = () => {
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-12" style={{ background: "linear-gradient(to bottom, #2d1057, #1a0b2e, #0f2e2a)" }}>
-      <div className="max-w-md w-full border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(12px)" }}>
+      <div className="max-w-md w-full overflow-hidden border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(12px)" }}>
         
         <div className="text-center">
           <div className="w-12 h-12 text-black rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm" style={{ background: 'linear-gradient(135deg,#F9A8D4,#C084FC)' }}>
@@ -130,15 +131,18 @@ const RegisterPage = () => {
           </div>
         )}
 
-        <div className="w-full flex justify-center min-h-[44px]" ref={googleButtonRef}>
-          {!googleClientId && <span className="text-xs text-white/50">Google Sign-In is not configured.</span>}
+        <div className="w-full overflow-hidden">
+          <div className="w-full max-w-full flex justify-center min-h-[44px] overflow-hidden" ref={googleButtonRef}>
+            {!googleClientId && <span className="text-xs text-white/50">Google Sign-In is not configured.</span>}
+          </div>
         </div>
 
-        <div className="relative flex items-center justify-center">
-          <div className="border-t border-white/15 w-full" />
-          <span className="bg-transparent px-3 text-xs uppercase font-bold text-white/40 absolute">
+        <div className="flex items-center gap-3">
+          <div className="flex-1 border-t border-white/15" />
+          <span className="text-xs uppercase font-bold text-white/40 whitespace-nowrap">
             or register with email
           </span>
+          <div className="flex-1 border-t border-white/15" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
