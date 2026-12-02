@@ -101,10 +101,11 @@ const LoginPage = () => {
             }
           },
         });
+        const parentWidth = googleButtonRef.current.parentElement?.clientWidth || googleButtonRef.current.clientWidth || 260;
         googleIdentity.renderButton(googleButtonRef.current, {
-          type: 'standard', theme: 'outline', size: 'large',
-          text: 'continue_with', shape: 'rectangular',
-          width: Math.min(320, googleButtonRef.current.clientWidth || 320),
+          type: 'standard', theme: 'filled_black', size: 'large',
+          text: 'continue_with', shape: 'pill',
+          width: Math.max(200, Math.min(320, Math.floor(parentWidth))),
         });
         setGoogleReady(true);
       })
@@ -282,8 +283,12 @@ const LoginPage = () => {
         )}
 
         {/* Google Sign-In */}
-        <div className="w-full overflow-hidden">
-          <div className="flex min-h-[44px] w-full justify-center overflow-hidden" ref={googleButtonRef} />
+        <div className="w-full flex flex-col items-center overflow-hidden">
+          <div
+            className="inline-flex min-h-[40px] max-w-full justify-center rounded-full overflow-hidden"
+            style={{ colorScheme: 'normal' }}
+            ref={googleButtonRef}
+          />
           {!googleClientId && <p className="text-center text-xs text-red-400">Google Sign-In is not configured.</p>}
           {googleClientId && !googleReady && !googleLoading && (
             <button type="button" onClick={initializeGoogle}

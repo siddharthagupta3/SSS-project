@@ -11,6 +11,11 @@ html {
   overflow-x: clip;
   overscroll-behavior-y: none;
   background-color: #160829;
+}
+
+input,
+select,
+textarea {
   color-scheme: dark;
 }
 

@@ -101,9 +101,10 @@ const RegisterPage = () => {
             }
           },
         });
-        const btnWidth = Math.max(200, Math.min(320, Math.floor(googleButtonRef.current.clientWidth || 260)));
+        const parentWidth = googleButtonRef.current.parentElement?.clientWidth || googleButtonRef.current.clientWidth || 260;
+        const btnWidth = Math.max(200, Math.min(320, Math.floor(parentWidth)));
         googleIdentity.renderButton(googleButtonRef.current, {
-          type: 'standard', theme: 'outline', size: 'large',
+          type: 'standard', theme: 'filled_black', size: 'large',
           text: 'signup_with', shape: 'pill', width: btnWidth,
         });
       })
@@ -131,8 +132,12 @@ const RegisterPage = () => {
           </div>
         )}
 
-        <div className="w-full overflow-hidden">
-          <div className="w-full max-w-full flex justify-center min-h-[44px] overflow-hidden" ref={googleButtonRef}>
+        <div className="w-full flex justify-center overflow-hidden">
+          <div
+            className="inline-flex max-w-full justify-center min-h-[40px] rounded-full overflow-hidden"
+            style={{ colorScheme: 'normal' }}
+            ref={googleButtonRef}
+          >
             {!googleClientId && <span className="text-xs text-white/50">Google Sign-In is not configured.</span>}
           </div>
         </div>
