@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3b166e" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#1b0a33" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#120822" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="orbShell" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0d051a" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b8b"/><stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="lockBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9a8d4"/><stop offset="55%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+  <circle cx="240" cy="240" r="165" fill="#c084fc" opacity="0.12" filter="url(#neonGlow)"/>
+  <!-- Glass 3D Sphere -->
+  <g filter="url(#softShadow)">
+    <circle cx="235" cy="245" r="142" fill="url(#orbShell)" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+    <!-- Multicolor 3D G Arcs -->
+    <path d="M235 145 A100 100 0 0 1 308 176 L278 206 A58 58 0 0 0 235 187 Z" fill="url(#gRed)"/>
+    <path d="M138 220 A100 100 0 0 1 235 145 L235 187 A58 58 0 0 0 179 229 Z" fill="url(#gRed)"/>
+    <path d="M138 220 A100 100 0 0 0 164 316 L194 286 A58 58 0 0 1 179 229 Z" fill="url(#gYellow)"/>
+    <path d="M164 316 A100 100 0 0 0 307 315 L277 285 A58 58 0 0 1 194 286 Z" fill="url(#gGreen)"/>
+    <path d="M235 232 H332 A100 100 0 0 1 307 315 L277 285 A58 58 0 0 0 291 268 H235 Z" fill="url(#gBlue)"/>
+    <!-- Glossy spec highlight -->
+    <ellipse cx="190" cy="162" rx="68" ry="26" transform="rotate(-24 190 162)" fill="rgba(255,255,255,0.26)"/>
+  </g>
+  <!-- Floating 3D Biometric Shield Lock -->
+  <g transform="translate(278 258)" filter="url(#softShadow)">
+    <path d="M72 8 L134 32 V82 C134 124 106 154 72 170 C38 154 10 124 10 82 V32 Z" fill="url(#lockBody)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+    <path d="M52 72 V58 A20 20 0 0 1 92 58 V72" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <rect x="44" y="70" width="56" height="44" rx="12" fill="#1b0a33" stroke="#fde047" stroke-width="3"/>
+    <circle cx="72" cy="89" r="6" fill="#fde047"/>
+    <path d="M72 92 V103" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

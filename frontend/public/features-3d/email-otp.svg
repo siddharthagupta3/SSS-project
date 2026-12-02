@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgOtp" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#3c1570" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#1a0930" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#120822" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="envBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.65"/><stop offset="100%" stop-color="#4c1d95" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="envFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.42"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="goldBadge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#f5b041"/><stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="shadowOtp" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgOtp)"/>
+  <circle cx="256" cy="250" r="170" fill="#f9a8d4" opacity="0.1"/>
+  <!-- 3D Glass Envelope -->
+  <g transform="translate(86 156) rotate(-5 170 120)" filter="url(#shadowOtp)">
+    <rect x="0" y="40" width="340" height="215" rx="34" fill="url(#envBack)" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+    <!-- Floating Glowing OTP Card Inside -->
+    <g transform="translate(38 -48)">
+      <rect x="0" y="0" width="264" height="150" rx="24" fill="#180a30" stroke="#f9a8d4" stroke-width="3"/>
+      <rect x="24" y="26" width="90" height="12" rx="6" fill="rgba(192,132,252,0.45)"/>
+      <!-- 6 Glowing OTP Dots -->
+      <circle cx="38" cy="76" r="14" fill="#fde047"/>
+      <circle cx="76" cy="76" r="14" fill="#fde047"/>
+      <circle cx="114" cy="76" r="14" fill="#f9a8d4"/>
+      <circle cx="152" cy="76" r="14" fill="#f9a8d4"/>
+      <circle cx="190" cy="76" r="14" fill="#c084fc"/>
+      <circle cx="228" cy="76" r="14" fill="#6ee7b7"/>
+    </g>
+    <!-- Front Frosted Flap -->
+    <path d="M0 74 L170 182 L340 74 V221 A34 34 0 0 1 306 255 H34 A34 34 0 0 1 0 221 Z" fill="url(#envFront)" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+    <ellipse cx="105" cy="212" rx="70" ry="12" fill="rgba(255,255,255,0.16)"/>
+  </g>
+  <!-- 3D Golden Padlock Emblem -->
+  <g transform="translate(310 264)" filter="url(#shadowOtp)">
+    <circle cx="62" cy="62" r="56" fill="url(#goldBadge)" stroke="rgba(255,255,255,0.75)" stroke-width="3"/>
+    <path d="M40 62 L56 78 L88 44" fill="none" stroke="#180a30" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

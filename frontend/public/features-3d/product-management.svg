@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgProd" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#173832" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#1c0d36" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#120822" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="tagGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="shadowProd" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgProd)"/>
+  <circle cx="245" cy="255" r="165" fill="#34d399" opacity="0.12"/>
+  <!-- 3D Isometric Product Package Cube -->
+  <g filter="url(#shadowProd)">
+    <polygon points="240,104 378,176 240,248 102,176" fill="url(#cubeTop)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+    <polygon points="102,176 240,248 240,398 102,326" fill="url(#cubeLeft)" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+    <polygon points="378,176 240,248 240,398 378,326" fill="url(#cubeRight)" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+    <!-- Packing Ribbon Stripe -->
+    <polygon points="196,127 284,173 240,196 152,150" fill="rgba(253,224,71,0.85)"/>
+    <polygon points="152,202 194,224 194,296 152,274" fill="rgba(255,255,255,0.22)"/>
+  </g>
+  <!-- Floating 3D Holographic Price Tag -->
+  <g transform="translate(278 240) rotate(-14)" filter="url(#shadowProd)">
+    <path d="M24 16 H96 L142 64 L96 112 H24 A16 16 0 0 1 8 96 V32 A16 16 0 0 1 24 16 Z" fill="url(#tagGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+    <circle cx="38" cy="64" r="11" fill="#120822" stroke="#fde047" stroke-width="3"/>
+    <rect x="64" y="48" width="46" height="10" rx="5" fill="#ffffff"/>
+    <rect x="64" y="68" width="32" height="10" rx="5" fill="#fde047"/>
+  </g>
+</svg>

@@ -184,27 +184,64 @@ const DeveloperPage = () => {
         </div>
       </motion.section>
 
-      {/* Project Features Section */}
+      {/* Project Features Section — Same 3D Interactive Cards */}
       <motion.section {...reveal} transition={{ duration: 0.65 }} className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <p className="text-xs font-black uppercase tracking-[0.3em] text-[#C084FC]">Selected Work</p>
+        <p className="text-xs font-black uppercase tracking-[0.3em] text-[#C084FC]">Selected Work &amp; 3D Modules</p>
         <h2 className="mt-2 text-3xl font-black sm:text-4xl text-white">SHOP.CO Features</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" style={{ perspective: '1200px' }}>
           {developerConfig.projectFeatures.map((feature, index) => (
             <motion.div
-              key={feature}
+              key={feature.name}
               {...reveal}
               transition={{ duration: 0.5, delay: index * 0.04 }}
-              whileHover={{ y: -6, scale: 1.01 }}
-              className="group rounded-3xl border border-white/15 p-6 backdrop-blur-xl transition hover:border-[#F9A8D4]/40"
-              style={{ background: 'linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))' }}
+              whileHover={{ y: -10, rotateX: 6, rotateY: -6, scale: 1.02 }}
+              className="group relative overflow-hidden rounded-3xl border border-white/15 p-5 backdrop-blur-xl shadow-xl transition-colors hover:border-[#F9A8D4]/50"
+              style={{
+                background: 'linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(18,8,34,0.65) 100%)',
+                transformStyle: 'preserve-3d',
+              }}
             >
-              <span
-                className="flex h-10 w-10 items-center justify-center rounded-2xl text-[#F9A8D4] font-black transition group-hover:text-black"
-                style={{ background: 'rgba(249,168,212,0.14)' }}
-              >
-                ✓
-              </span>
-              <p className="mt-5 font-bold text-white/90">{feature}</p>
+              {/* Ambient 3D glow */}
+              <div
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
+                style={{ background: 'radial-gradient(circle, #F9A8D4, #C084FC, transparent)' }}
+              />
+
+              {/* 3D Feature Icon Visual */}
+              <div className="relative mb-4 flex items-center justify-between gap-3">
+                <div
+                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-white/20 shadow-[0_14px_30px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                  style={{ background: '#120822' }}
+                >
+                  <img
+                    src={feature.image}
+                    alt={`${feature.name} 3D icon`}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="text-right">
+                  <span
+                    className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C084FC]"
+                    style={{ background: 'rgba(192,132,252,0.14)', border: '1px solid rgba(192,132,252,0.28)' }}
+                  >
+                    {feature.tag}
+                  </span>
+                  <p className="mt-2 text-xs font-black text-emerald-400">✓ LIVE</p>
+                </div>
+              </div>
+
+              <h3 className="text-base font-black text-white">{feature.name}</h3>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: '100%' }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: 0.12 }}
+                  className="h-full rounded-full"
+                  style={{ background: 'linear-gradient(90deg, #C084FC, #F9A8D4, #34D399)' }}
+                />
+              </div>
             </motion.div>
           ))}
         </div>
