@@ -42,12 +42,13 @@ const SellerPage = () => {
 
   if (!isAuthenticated) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-4xl font-black">Seller Dashboard</h1>
-        <p className="mt-4 text-neutral-600">Upload products and videos after signing in.</p>
+      <div className="mx-auto max-w-3xl px-4 py-16 text-center min-h-[70vh] flex flex-col items-center justify-center">
+        <h1 className="text-4xl font-black text-white">Seller Dashboard</h1>
+        <p className="mt-4 text-white/60">Upload products and videos after signing in.</p>
         <button
           onClick={() => navigate('/login', { state: { from: { pathname: '/sellers' } } })}
-          className="mt-6 rounded-full bg-black px-6 py-3 text-sm font-black text-white"
+          className="mt-6 rounded-full px-6 py-3 text-sm font-black text-black hover:brightness-110 transition"
+          style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
         >
           Sign In to Upload
         </button>
@@ -213,85 +214,86 @@ const SellerPage = () => {
   ).length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-black">Seller Dashboard</h1>
-      {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-      {message && <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">{message}</div>}
+    <div className="mx-auto max-w-5xl px-4 py-10 text-white">
+      <h1 className="text-3xl font-black text-white">Seller Dashboard</h1>
+      {error && <div className="mt-4 rounded-xl border border-red-500/40 p-3 text-sm text-red-300" style={{ background: 'rgba(239,68,68,0.12)' }}>{error}</div>}
+      {message && <div className="mt-4 rounded-xl border border-emerald-500/35 p-3 text-sm text-emerald-300" style={{ background: 'rgba(16,185,129,0.14)' }}>{message}</div>}
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-neutral-200 bg-neutral-950 p-5 text-white"><p className="text-xs uppercase tracking-widest text-neutral-400">Total Sales</p><p className="mt-2 text-3xl font-black">{totalSales}</p></div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5"><p className="text-xs uppercase tracking-widest text-neutral-500">Total Revenue</p><p className="mt-2 text-3xl font-black">₹{totalRevenue.toLocaleString('en-IN')}</p></div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5"><p className="text-xs uppercase tracking-widest text-neutral-500">Pending Orders</p><p className="mt-2 text-3xl font-black">{pendingOrders}</p></div>
+        <div className="rounded-2xl border border-[#C084FC]/30 p-5 text-white" style={{ background: 'rgba(192,132,252,0.12)' }}><p className="text-xs uppercase tracking-widest text-[#C084FC]">Total Sales</p><p className="mt-2 text-3xl font-black">{totalSales}</p></div>
+        <div className="rounded-2xl border border-white/15 p-5" style={{ background: 'rgba(255,255,255,0.05)' }}><p className="text-xs uppercase tracking-widest text-white/50">Total Revenue</p><p className="mt-2 text-3xl font-black text-[#FFC107]">₹{totalRevenue.toLocaleString('en-IN')}</p></div>
+        <div className="rounded-2xl border border-white/15 p-5" style={{ background: 'rgba(255,255,255,0.05)' }}><p className="text-xs uppercase tracking-widest text-white/50">Pending Orders</p><p className="mt-2 text-3xl font-black text-[#F9A8D4]">{pendingOrders}</p></div>
       </div>
 
-      <form onSubmit={submitProduct} className="mt-6 grid gap-4 rounded-3xl border border-neutral-200 p-5 md:grid-cols-2">
-        <h2 className="text-xl font-black md:col-span-2">Upload Product</h2>
-        <input name="title" value={form.title} onChange={updateField} required placeholder="Product title" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm" />
-        <select name="category" value={form.category} onChange={updateField} className="rounded-xl bg-neutral-100 px-4 py-3 text-sm">
+      <form onSubmit={submitProduct} className="mt-6 grid gap-4 rounded-3xl border border-white/15 p-5 md:grid-cols-2" style={{ background: 'rgba(255,255,255,0.04)' }}>
+        <h2 className="text-xl font-black text-white md:col-span-2">Upload Product</h2>
+        <input name="title" value={form.title} onChange={updateField} required placeholder="Product title" className="rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]" />
+        <select name="category" value={form.category} onChange={updateField} className="rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]">
           {CATEGORIES.map((category) => <option key={category}>{category}</option>)}
         </select>
-        <input name="price" value={form.price} onChange={updateField} required type="number" min="0" placeholder="Price (INR)" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm" />
-        <input name="stock" value={form.stock} onChange={updateField} required type="number" min="0" placeholder="Stock quantity" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm" />
+        <input name="price" value={form.price} onChange={updateField} required type="number" min="0" placeholder="Price (INR)" className="rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]" />
+        <input name="stock" value={form.stock} onChange={updateField} required type="number" min="0" placeholder="Stock quantity" className="rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]" />
         <div className="md:col-span-2">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-black text-neutral-700">Description</span>
+            <span className="text-xs font-black text-white/80">Description</span>
             <button
               type="button"
               onClick={generateDescription}
               disabled={generatingDescription}
-              className="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-xs font-black text-violet-700 hover:bg-violet-100 disabled:opacity-60"
+              className="rounded-full border border-[#C084FC]/40 px-4 py-2 text-xs font-black text-[#C084FC] hover:bg-purple-500/20 disabled:opacity-60 transition"
+              style={{ background: 'rgba(192,132,252,0.12)' }}
             >
               {generatingDescription ? 'Generating...' : 'Auto-Generate Description'}
             </button>
           </div>
-          <textarea name="description" value={form.description} onChange={updateField} required placeholder="Full product description" className="min-h-28 w-full rounded-xl bg-neutral-100 px-4 py-3 text-sm" />
+          <textarea name="description" value={form.description} onChange={updateField} required placeholder="Full product description" className="min-h-28 w-full rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]" />
         </div>
-        <label className="text-xs font-black text-neutral-700 md:col-span-2">
+        <label className="text-xs font-black text-white/80 md:col-span-2">
           Product images
           <input type="file" accept="image/jpeg,image/png,image/webp" multiple required onChange={(event) => setImageFiles([...event.target.files])} className="mt-2" />
         </label>
-        <button className="rounded-full bg-black px-5 py-3 text-sm font-black text-white md:col-span-2">Publish Product Publicly</button>
+        <button className="rounded-full px-5 py-3 text-sm font-black text-black md:col-span-2 hover:brightness-110 transition" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>Publish Product Publicly</button>
       </form>
 
-      <form onSubmit={submitVideo} className="mt-6 grid gap-4 rounded-3xl border border-neutral-200 p-5 md:grid-cols-2">
-        <h2 className="text-xl font-black md:col-span-2">Upload Product Video</h2>
-        <input name="title" value={form.title} onChange={updateField} required placeholder="Video title" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm" />
-        <select name="category" value={form.category} onChange={updateField} className="rounded-xl bg-neutral-100 px-4 py-3 text-sm">
+      <form onSubmit={submitVideo} className="mt-6 grid gap-4 rounded-3xl border border-white/15 p-5 md:grid-cols-2" style={{ background: 'rgba(255,255,255,0.04)' }}>
+        <h2 className="text-xl font-black text-white md:col-span-2">Upload Product Video</h2>
+        <input name="title" value={form.title} onChange={updateField} required placeholder="Video title" className="rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]" />
+        <select name="category" value={form.category} onChange={updateField} className="rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]">
           {CATEGORIES.map((category) => <option key={category}>{category}</option>)}
         </select>
-        <textarea name="description" value={form.description} onChange={updateField} required placeholder="Video description" className="min-h-28 rounded-xl bg-neutral-100 px-4 py-3 text-sm md:col-span-2" />
-        <label className="text-xs font-black text-neutral-700 md:col-span-2">
+        <textarea name="description" value={form.description} onChange={updateField} required placeholder="Video description" className="min-h-28 rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm md:col-span-2 outline-none focus:ring-2 focus:ring-[#C084FC]" />
+        <label className="text-xs font-black text-white/80 md:col-span-2">
           Product video
           <input type="file" accept="video/mp4,video/webm" required onChange={(event) => setVideoFile(event.target.files?.[0] || null)} className="mt-2" />
         </label>
-        <button className="rounded-full bg-black px-5 py-3 text-sm font-black text-white md:col-span-2">Publish Video Publicly</button>
+        <button className="rounded-full px-5 py-3 text-sm font-black text-black md:col-span-2 hover:brightness-110 transition" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>Publish Video Publicly</button>
       </form>
 
       <div className="mt-8">
-        <h2 className="text-xl font-black">My Products</h2>
+        <h2 className="text-xl font-black text-white">My Products</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {products.map((product) => (
-            <div key={product._id} className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+            <div key={product._id} className="overflow-hidden rounded-2xl border border-white/15" style={{ background: 'rgba(255,255,255,0.05)' }}>
               {product.images?.[0] && <img src={product.images[0]} alt={product.title} className="h-44 w-full object-cover" />}
               <div className="p-4">
-                <p className="font-bold">{product.title}</p>
-                <p className="mt-1 text-sm text-neutral-500">₹{product.price}</p>
+                <p className="font-bold text-white">{product.title}</p>
+                <p className="mt-1 text-sm text-[#FFC107] font-bold">₹{product.price}</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-xl bg-neutral-100 p-2"><span className="block text-neutral-400">Sold</span><strong>{product.soldCount || 0}</strong></div>
-                  <div className="rounded-xl bg-neutral-100 p-2"><span className="block text-neutral-400">Views</span><strong>{product.views || 0}</strong></div>
+                  <div className="rounded-xl bg-white/8 p-2"><span className="block text-white/40">Sold</span><strong>{product.soldCount || 0}</strong></div>
+                  <div className="rounded-xl bg-white/8 p-2"><span className="block text-white/40">Views</span><strong>{product.views || 0}</strong></div>
                 </div>
                 <div className="mt-2">
-                  <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-black ${Number(product.stock) > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                  <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-black ${Number(product.stock) > 0 ? 'text-emerald-300 bg-emerald-500/15' : 'text-red-300 bg-red-500/15'}`}>
                     {Number(product.stock) > 0 ? `In Stock · ${product.stock}` : 'Out of Stock'}
                   </span>
                 </div>
                 <div className="mt-3 flex items-center gap-2">
-                  <label className="flex-1 text-xs font-bold text-neutral-500">
+                  <label className="flex-1 text-xs font-bold text-white/60">
                     Stock
-                    <input type="number" min="0" defaultValue={product.stock} onBlur={(event) => updateStock(product._id, event.target.value)} className="mt-1 w-full rounded-xl bg-neutral-100 px-3 py-2 text-sm" />
+                    <input type="number" min="0" defaultValue={product.stock} onBlur={(event) => updateStock(product._id, event.target.value)} className="mt-1 w-full rounded-xl bg-white/8 border border-white/15 text-white px-3 py-2 text-sm" />
                   </label>
-                  <button type="button" onClick={() => setEditingProduct({ ...product })} className="mt-5 rounded-xl bg-neutral-100 px-3 py-2 text-xs font-black text-neutral-800">Edit</button>
-                  <button type="button" onClick={() => deleteProduct(product._id)} className="mt-5 rounded-xl bg-red-50 px-3 py-2 text-xs font-black text-red-600">Delete</button>
+                  <button type="button" onClick={() => setEditingProduct({ ...product })} className="mt-5 rounded-xl bg-white/10 px-3 py-2 text-xs font-black text-white hover:bg-white/20">Edit</button>
+                  <button type="button" onClick={() => deleteProduct(product._id)} className="mt-5 rounded-xl bg-red-500/15 px-3 py-2 text-xs font-black text-red-400 hover:bg-red-500/25">Delete</button>
                 </div>
               </div>
             </div>
@@ -300,30 +302,30 @@ const SellerPage = () => {
       </div>
 
       <div className="mt-8">
-        <h2 className="text-xl font-black">Orders for My Products</h2>
+        <h2 className="text-xl font-black text-white">Orders for My Products</h2>
         {orders.length === 0 ? (
-          <p className="mt-3 rounded-2xl border border-dashed border-neutral-300 p-6 text-sm text-neutral-500">No orders yet.</p>
+          <p className="mt-3 rounded-2xl border border-dashed border-white/20 p-6 text-sm text-white/50">No orders yet.</p>
         ) : (
           <div className="mt-4 space-y-3">
             {orders.map((order) => (
-              <div key={order._id} className="rounded-2xl border border-neutral-200 p-4">
+              <div key={order._id} className="rounded-2xl border border-white/15 p-4" style={{ background: 'rgba(255,255,255,0.04)' }}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <strong>#{order._id.slice(-8).toUpperCase()}</strong>
+                  <strong className="text-white">#{order._id.slice(-8).toUpperCase()}</strong>
                   <select
                     value={order.orderStatus}
                     onChange={(event) => updateOrderStatus(order._id, event.target.value)}
-                    className="rounded-xl bg-neutral-100 px-3 py-2 text-xs font-bold"
+                    className="rounded-xl bg-white/10 border border-white/15 text-white px-3 py-2 text-xs font-bold"
                   >
                     {['Pending', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled'].map((status) => (
                       <option key={status}>{status}</option>
                     ))}
                   </select>
                 </div>
-                {order.orderItems.map((item) => <p key={item._id} className="mt-2 text-xs">{item.title} × {item.quantity}</p>)}
+                {order.orderItems.map((item) => <p key={item._id} className="mt-2 text-xs text-white/75">{item.title} × {item.quantity}</p>)}
                 <button
                   type="button"
                   onClick={() => printShippingLabel(order)}
-                  className="mt-3 rounded-xl border border-neutral-300 px-3 py-2 text-xs font-black hover:bg-neutral-50"
+                  className="mt-3 rounded-xl border border-white/20 px-3 py-2 text-xs font-black text-white hover:bg-white/10 transition"
                 >
                   Generate Shipping Label
                 </button>
@@ -334,21 +336,21 @@ const SellerPage = () => {
       </div>
 
       {editingProduct && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <form onSubmit={saveProductEdit} className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+          <form onSubmit={saveProductEdit} className="w-full max-w-lg rounded-3xl border border-white/15 p-6 shadow-2xl text-white" style={{ background: 'rgba(18,7,36,0.98)' }}>
             <h3 className="text-xl font-black">Edit Product</h3>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <input value={editingProduct.title} onChange={(event) => setEditingProduct((current) => ({ ...current, title: event.target.value }))} required placeholder="Title" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm sm:col-span-2" />
-              <select value={editingProduct.category} onChange={(event) => setEditingProduct((current) => ({ ...current, category: event.target.value }))} className="rounded-xl bg-neutral-100 px-4 py-3 text-sm">
+              <input value={editingProduct.title} onChange={(event) => setEditingProduct((current) => ({ ...current, title: event.target.value }))} required placeholder="Title" className="rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm sm:col-span-2" />
+              <select value={editingProduct.category} onChange={(event) => setEditingProduct((current) => ({ ...current, category: event.target.value }))} className="rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm">
                 {CATEGORIES.map((category) => <option key={category}>{category}</option>)}
               </select>
-              <input type="number" min="0" value={editingProduct.price} onChange={(event) => setEditingProduct((current) => ({ ...current, price: event.target.value }))} required placeholder="Price" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm" />
-              <input type="number" min="0" value={editingProduct.stock} onChange={(event) => setEditingProduct((current) => ({ ...current, stock: event.target.value }))} required placeholder="Stock" className="rounded-xl bg-neutral-100 px-4 py-3 text-sm sm:col-span-2" />
-              <textarea value={editingProduct.description} onChange={(event) => setEditingProduct((current) => ({ ...current, description: event.target.value }))} required className="min-h-32 rounded-xl bg-neutral-100 px-4 py-3 text-sm sm:col-span-2" />
+              <input type="number" min="0" value={editingProduct.price} onChange={(event) => setEditingProduct((current) => ({ ...current, price: event.target.value }))} required placeholder="Price" className="rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm" />
+              <input type="number" min="0" value={editingProduct.stock} onChange={(event) => setEditingProduct((current) => ({ ...current, stock: event.target.value }))} required placeholder="Stock" className="rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm sm:col-span-2" />
+              <textarea value={editingProduct.description} onChange={(event) => setEditingProduct((current) => ({ ...current, description: event.target.value }))} required className="min-h-32 rounded-xl bg-white/8 border border-white/15 text-white px-4 py-3 text-sm sm:col-span-2" />
             </div>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setEditingProduct(null)} className="rounded-full px-5 py-2.5 text-sm font-bold">Cancel</button>
-              <button type="submit" className="rounded-full bg-black px-5 py-2.5 text-sm font-bold text-white">Save Changes</button>
+              <button type="button" onClick={() => setEditingProduct(null)} className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">Cancel</button>
+              <button type="submit" className="rounded-full px-5 py-2.5 text-sm font-black text-black" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>Save Changes</button>
             </div>
           </form>
         </div>

@@ -113,7 +113,7 @@ const ShopPage = () => {
             <select
               value={sortParam}
               onChange={(e) => updateFilter('sort', e.target.value)}
-              className="bg-white/8 border-none rounded-full px-4 py-2 text-sm font-medium focus:ring-2 focus:ring-black outline-none"
+              className="border-none rounded-full px-4 py-2 text-sm font-medium focus:ring-2 focus:ring-purple-400 outline-none text-white" style={{ background: "rgba(255,255,255,0.1)" }}
             >
               <option value="newest">Newest First</option>
               <option value="price-low">Price: Low to High</option>
@@ -127,7 +127,7 @@ const ShopPage = () => {
       <div className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         
         {/* Desktop Sidebar Filters */}
-        <aside className="hidden md:block col-span-1 border border-white/15 rounded-2xl p-6 bg-transparent h-fit space-y-6">
+        <aside className="hidden md:block col-span-1 rounded-2xl p-6 h-fit space-y-6" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }}>
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-base text-white">Filters</h2>
             {(categoryParam !== 'All' || keywordParam || sortParam !== 'newest') && (
@@ -150,9 +150,10 @@ const ShopPage = () => {
                   onClick={() => updateFilter('category', cat)}
                   className={`text-left text-sm py-1.5 px-3 rounded-lg transition ${
                     categoryParam === cat
-                      ? 'bg-black text-white font-semibold'
-                      : 'text-white/60 hover:bg-white/8'
+                      ? 'text-black font-black'
+                      : 'text-white/65 hover:bg-white/10 hover:text-white'
                   }`}
+                  style={categoryParam === cat ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' } : undefined}
                 >
                   {cat}
                 </button>
@@ -175,7 +176,8 @@ const ShopPage = () => {
               <p className="text-sm text-white/50 mt-2">Try clearing your filters or searching for something else.</p>
               <button
                 onClick={clearAllFilters}
-                className="mt-4 bg-black text-white px-6 py-2 rounded-full text-xs font-semibold hover:bg-neutral-800"
+                className="mt-4 text-black px-6 py-2.5 rounded-full text-xs font-black hover:brightness-110 transition"
+                style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
               >
                 Clear All Filters
               </button>
@@ -206,11 +208,12 @@ const ShopPage = () => {
                         <button
                           key={pageNum}
                           onClick={() => handlePageChange(pageNum)}
-                          className={`w-8 h-8 rounded-full text-xs font-semibold ${
+                          className={`w-8 h-8 rounded-full text-xs font-bold transition ${
                             pageParam === pageNum
-                              ? 'bg-black text-white'
-                              : 'text-white/80 hover:bg-white/8'
+                              ? 'text-black'
+                              : 'text-white/80 hover:bg-white/10'
                           }`}
+                          style={pageParam === pageNum ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' } : undefined}
                         >
                           {pageNum}
                         </button>
@@ -236,8 +239,8 @@ const ShopPage = () => {
       {/* Mobile Filters Drawer */}
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-xs md:hidden">
-          <div className="w-4/5 max-w-sm bg-transparent h-full p-6 overflow-y-auto space-y-6">
-            <div className="flex items-center justify-between border-b pb-4">
+          <div className="w-4/5 max-w-sm h-full p-6 overflow-y-auto space-y-6" style={{ background: "linear-gradient(to bottom, #1a0b2e, #0f1a2e)", borderRight: "1px solid rgba(192,132,252,0.2)" }}>
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2 className="font-bold text-lg text-white">Filters</h2>
               <button onClick={() => setMobileFilterOpen(false)}>
                 <CloseIcon className="w-5 h-5 text-white/50" />
@@ -254,11 +257,12 @@ const ShopPage = () => {
                       updateFilter('category', cat);
                       setMobileFilterOpen(false);
                     }}
-                    className={`text-left text-sm py-2 px-3 rounded-lg ${
+                    className={`text-left text-sm py-2 px-3 rounded-lg transition ${
                       categoryParam === cat
-                        ? 'bg-black text-white font-semibold'
-                        : 'text-white/80 hover:bg-white/8'
+                        ? 'text-black font-black'
+                        : 'text-white/80 hover:bg-white/10'
                     }`}
+                    style={categoryParam === cat ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' } : undefined}
                   >
                     {cat}
                   </button>

@@ -8,7 +8,7 @@ const AdminRoute = ({ children }) => {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-black border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F9A8D4] border-t-transparent" />
       </div>
     );
   }

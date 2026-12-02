@@ -50,7 +50,7 @@ function App() {
       <AuthProvider>
         <CartProvider>
           <WishlistProvider>
-            <div className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans selection:bg-black selection:text-white">
+            <div className="min-h-screen flex flex-col font-sans selection:bg-purple-800 selection:text-white" style={{ background: 'linear-gradient(to bottom, #2d1057 0%, #1a0b2e 38%, #0d2318 75%, #0f2e2a 100%)', color: '#ffffff' }}>
               <ScrollToTop />
               <Navbar />
               <main className="flex-1">

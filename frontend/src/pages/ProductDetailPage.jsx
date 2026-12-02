@@ -167,7 +167,7 @@ const ProductDetailPage = () => {
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 flex justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-black border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F9A8D4] border-t-transparent" />
       </div>
     );
   }
@@ -175,10 +175,11 @@ const ProductDetailPage = () => {
   if (!product) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-        <h2 className="text-2xl font-bold">Product Not Found</h2>
+        <h2 className="text-2xl font-bold text-white">Product Not Found</h2>
         <button
           onClick={() => navigate('/shop')}
-          className="mt-4 bg-black text-white px-6 py-2 rounded-full text-sm font-semibold"
+          className="mt-4 text-black px-6 py-2.5 rounded-full text-sm font-black hover:brightness-110 transition"
+          style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
         >
           Return to Shop
         </button>
@@ -198,7 +199,7 @@ const ProductDetailPage = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-20 right-6 z-50 bg-black text-white text-sm px-6 py-3 rounded-full shadow-2xl flex items-center gap-2 animate-bounce">
+        <div className="fixed top-20 right-6 z-50 text-black text-sm px-6 py-3 rounded-full shadow-2xl flex items-center gap-2 animate-bounce" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>
           <ShoppingBagIcon className="w-4 h-4 text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
@@ -215,8 +216,8 @@ const ProductDetailPage = () => {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(img)}
-                  className={`w-20 h-24 rounded-xl overflow-hidden border-2 shrink-0 ${
-                    selectedImage === img ? 'border-black' : 'border-white/15'
+                  className={`w-20 h-24 rounded-xl overflow-hidden border-2 shrink-0 transition ${
+                    selectedImage === img ? 'border-[#F9A8D4]' : 'border-white/15'
                   }`}
                 >
                   <img src={img} alt="" className="w-full h-full object-cover" />
@@ -242,7 +243,7 @@ const ProductDetailPage = () => {
                 }
                 toggleWishlist(product);
               }}
-              className="absolute top-4 right-4 bg-white/90 backdrop-blur-xs p-3 rounded-full shadow-md text-white/80 hover:text-red-500 hover:scale-110 active:scale-95 transition"
+              className="absolute top-4 right-4 backdrop-blur-sm p-3 rounded-full shadow-md text-white/60 hover:text-red-400 hover:scale-110 active:scale-95 transition" style={{ background: 'rgba(10,5,20,0.75)', border: '1px solid rgba(255,255,255,0.15)' }}
               title={isFav ? 'Remove from Wishlist' : 'Add to Wishlist'}
             >
               <HeartIcon className={`w-5 h-5 ${isFav ? 'text-red-500 fill-current' : ''}`} filled={isFav} />
@@ -289,7 +290,7 @@ const ProductDetailPage = () => {
                 <span className="text-base text-white/40 line-through">
                   ₹{product.price.toLocaleString('en-IN')}
                 </span>
-                <span className="text-emerald-700 text-sm font-bold">
+                <span className="text-emerald-400 text-sm font-bold">
                   {discountPercent}% off
                 </span>
               </>
@@ -297,22 +298,22 @@ const ProductDetailPage = () => {
           </div>
 
           {/* Flipkart Style Available Offers Accordion */}
-          <div className="border border-white/15 rounded-2xl p-4 bg-white/5/60 space-y-2.5">
+          <div className="rounded-2xl p-4 space-y-2.5" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(192,132,252,0.18)' }}>
             <h3 className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5">
-              <TagIcon className="w-4 h-4 text-emerald-600" />
+              <TagIcon className="w-4 h-4 text-emerald-400" />
               <span>Available Offers & Discounts</span>
             </h3>
             <ul className="space-y-2 text-xs text-white/80">
               <li className="flex items-start gap-2">
-                <span className="text-emerald-600 font-bold">🏷️ Bank Offer:</span>
+                <span className="text-emerald-400 font-bold">🏷️ Bank Offer:</span>
                 <span>10% Instant Discount on HDFC & ICICI Bank Credit Cards on min spend of ₹1,499.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-600 font-bold">🏷️ Promo Code:</span>
-                <span>Apply coupon <strong className="underline text-black">SHOP10</strong> at checkout for flat 10% discount.</span>
+                <span className="text-emerald-400 font-bold">🏷️ Promo Code:</span>
+                <span>Apply coupon <strong className="underline text-[#F9A8D4]">SHOP10</strong> at checkout for flat 10% discount.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-600 font-bold">🏷️ Partner Offer:</span>
+                <span className="text-emerald-400 font-bold">🏷️ Partner Offer:</span>
                 <span>Sign up with Google and get free express shipping on all orders.</span>
               </li>
             </ul>
@@ -334,11 +335,13 @@ const ProductDetailPage = () => {
                 placeholder="Enter Delivery PIN Code"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                className="flex-1 text-xs text-white placeholder-white/40 font-mono font-semibold px-4 py-2 rounded-xl outline-none focus:ring-1 focus:ring-black"
+                className="flex-1 text-xs text-white placeholder-white/40 font-mono font-semibold px-4 py-2 rounded-xl outline-none focus:ring-2 focus:ring-[#C084FC]"
+                style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}
               />
               <button
                 type="submit"
-                className="bg-black text-white px-5 py-2 rounded-xl text-xs font-semibold hover:bg-neutral-800"
+                className="text-black px-5 py-2 rounded-xl text-xs font-black hover:brightness-110 transition"
+                style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
               >
                 Check
               </button>
@@ -347,8 +350,8 @@ const ProductDetailPage = () => {
             {pincodeChecked && (
               <div className="space-y-1.5 text-xs text-white/80">
                 <p className="font-semibold text-white">
-                  Delivery by <strong className="text-emerald-700">{deliveryDate}</strong> |{' '}
-                  <span className="text-emerald-700">FREE</span> <span className="line-through text-white/40">₹40</span>
+                  Delivery by <strong className="text-emerald-400">{deliveryDate}</strong> |{' '}
+                  <span className="text-emerald-400">FREE</span> <span className="line-through text-white/40">₹40</span>
                 </p>
                 <div className="flex flex-wrap gap-4 text-white/50 pt-1">
                   <span>💵 Cash on Delivery / UPI</span>
@@ -368,11 +371,12 @@ const ProductDetailPage = () => {
                   <button
                     key={c}
                     onClick={() => setSelectedColor(c)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold border ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold border transition ${
                       selectedColor === c
-                        ? 'bg-black text-white border-black'
-                        : 'border-white/15 text-white/80 hover:bg-white/8'
+                        ? 'text-black border-[#F5B041]'
+                        : 'border-white/15 text-white/80 hover:bg-white/10'
                     }`}
+                    style={selectedColor === c ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' } : undefined}
                   >
                     {c}
                   </button>
@@ -389,11 +393,12 @@ const ProductDetailPage = () => {
                   <button
                     key={s}
                     onClick={() => setSelectedSize(s)}
-                    className={`w-12 h-10 rounded-xl text-xs font-bold border flex items-center justify-center ${
+                    className={`w-12 h-10 rounded-xl text-xs font-bold border flex items-center justify-center transition ${
                       selectedSize === s
-                        ? 'bg-black text-white border-black'
-                        : 'border-white/15 text-white/80 hover:bg-white/8'
+                        ? 'text-black border-[#F5B041]'
+                        : 'border-white/15 text-white/80 hover:bg-white/10'
                     }`}
+                    style={selectedSize === s ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' } : undefined}
                   >
                     {s}
                   </button>
@@ -404,18 +409,18 @@ const ProductDetailPage = () => {
 
           {/* Quantity & CTA */}
           <div className="pt-2 flex flex-col sm:flex-row gap-4">
-            <div className="flex items-center justify-between border border-white/20 rounded-full px-4 py-2 w-32 shrink-0">
+            <div className="flex items-center justify-between border border-white/20 rounded-full px-4 py-2 w-32 shrink-0" style={{ background: 'rgba(255,255,255,0.06)' }}>
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="text-white/50 hover:text-black"
+                className="text-white/70 hover:text-[#F9A8D4] transition"
                 disabled={quantity <= 1}
               >
                 <MinusIcon className="w-4 h-4" />
               </button>
-              <span className="font-bold text-sm">{quantity}</span>
+              <span className="font-bold text-sm text-white">{quantity}</span>
               <button
                 onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                className="text-white/50 hover:text-black"
+                className="text-white/70 hover:text-[#F9A8D4] transition"
                 disabled={quantity >= product.stock}
               >
                 <PlusIcon className="w-4 h-4" />
@@ -425,7 +430,8 @@ const ProductDetailPage = () => {
             <button
               onClick={handleAddToCart}
               disabled={adding || product.stock === 0}
-              className="flex-1 bg-black text-white py-3.5 px-6 rounded-full font-semibold text-sm hover:bg-neutral-800 transition active:scale-95 disabled:opacity-50"
+              className="flex-1 text-black py-3.5 px-6 rounded-full font-black text-sm hover:brightness-110 transition active:scale-95 disabled:opacity-50"
+              style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
             >
               {adding ? 'Adding...' : product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
             </button>
@@ -535,13 +541,15 @@ const ProductDetailPage = () => {
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="Share your experience (fabric, fit, comfort)..."
-                className="w-full text-xs bg-transparent border border-white/20 rounded-xl p-2.5 outline-none focus:ring-1 focus:ring-black"
+                className="w-full text-xs text-white placeholder-white/40 border border-white/20 rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#C084FC]"
+                style={{ background: 'rgba(255,255,255,0.06)' }}
               />
 
               <button
                 type="submit"
                 disabled={reviewSubmitting}
-                className="w-full bg-black text-white py-2 rounded-full text-xs font-semibold hover:bg-neutral-800 disabled:opacity-50"
+                className="w-full text-black py-2.5 rounded-full text-xs font-black hover:brightness-110 disabled:opacity-50 transition"
+                style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
               >
                 {reviewSubmitting ? 'Posting...' : 'Submit Review'}
               </button>

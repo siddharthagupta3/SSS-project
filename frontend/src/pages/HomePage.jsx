@@ -195,7 +195,7 @@ const HomePage = () => {
       {/* ══════════════════════════════════════════════════════════════
           NEW ARRIVALS
       ══════════════════════════════════════════════════════════════ */}
-      <section className="py-14 sm:py-20" style={{ background: '#0f172a' }}>
+      <section className="py-14 sm:py-20" style={{ background: 'linear-gradient(180deg, #160829 0%, #12102c 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
@@ -260,7 +260,7 @@ const HomePage = () => {
       {/* ══════════════════════════════════════════════════════════════
           BROWSE BY STYLE
       ══════════════════════════════════════════════════════════════ */}
-      <section className="py-14 sm:py-20" style={{ background: '#0f172a' }}>
+      <section className="py-14 sm:py-20" style={{ background: 'linear-gradient(180deg, #160829 0%, #12102c 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="inline-block text-xs font-bold px-4 py-2 rounded-full mb-4 uppercase tracking-wider"
@@ -330,7 +330,7 @@ const HomePage = () => {
           BOTTOM CTA
       ══════════════════════════════════════════════════════════════ */}
       <section className="py-20 text-center px-5 relative overflow-hidden"
-        style={{ background: 'linear-gradient(135deg,#2d1057 0%,#1a0b2e 50%,#2d0a3e 100%)' }}>
+        style={{ background: 'linear-gradient(135deg,#2d1057 0%,#1a0b2e 50%,#0f2e2a 100%)' }}>
         <div className="absolute inset-0 pointer-events-none" style={{
           backgroundImage: 'linear-gradient(rgba(192,132,252,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(192,132,252,0.06) 1px,transparent 1px)',
           backgroundSize: '44px 44px',

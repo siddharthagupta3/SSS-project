@@ -35,7 +35,7 @@ const MyOrdersPage = () => {
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-20 flex justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-black border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F9A8D4] border-t-transparent" />
       </div>
     );
   }
@@ -60,7 +60,7 @@ const MyOrdersPage = () => {
           <p className="text-xs text-white/50 mt-2">When you place an order, its details will appear here.</p>
           <Link
             to="/shop"
-            className="mt-6 inline-block bg-black text-white px-8 py-3 rounded-full text-xs font-semibold hover:bg-neutral-800 transition"
+            className="mt-6 inline-block text-black px-8 py-3 rounded-full text-xs font-semibold hover:brightness-110 transition" style={{ background: "linear-gradient(135deg,#F5B041,#FFC107)" }}
           >
             Start Shopping
           </Link>
@@ -105,12 +105,12 @@ const MyOrdersPage = () => {
 
                   <div className="flex items-center gap-2">
                     {order.isPaid ? (
-                      <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                      <span className="text-emerald-300 text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1" style={{ background: 'rgba(16,185,129,0.16)', border: '1px solid rgba(52,211,153,0.28)' }}>
                         <CheckIcon className="w-3 h-3" />
                         <span>Paid via {order.paymentMethod}</span>
                       </span>
                     ) : (
-                      <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-3 py-1 rounded-full">
+                      <span className="text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full" style={{ background: 'rgba(245,158,11,0.16)', border: '1px solid rgba(251,191,36,0.28)' }}>
                         Payment Pending
                       </span>
                     )}
@@ -118,7 +118,7 @@ const MyOrdersPage = () => {
                 </div>
 
                 {/* Flipkart Style Order Tracking Timeline */}
-                <div className="bg-white/5/70 p-4 sm:p-5 rounded-2xl border border-white/15">
+                <div className="p-4 sm:p-5 rounded-2xl border border-white/15" style={{ background: 'rgba(255,255,255,0.04)' }}>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-white/50 mb-3 block flex items-center gap-1.5">
                     <TruckIcon className="w-4 h-4 text-white/80" />
                     <span>Live Tracking Status</span>
@@ -173,7 +173,7 @@ const MyOrdersPage = () => {
                       }`}>
                         {isDelivered ? '✓' : '4'}
                       </div>
-                      <span className={`text-[11px] font-semibold mt-1.5 ${isDelivered ? 'text-emerald-700 font-bold' : 'text-white/40'}`}>
+                      <span className={`text-[11px] font-semibold mt-1.5 ${isDelivered ? 'text-emerald-400 font-bold' : 'text-white/40'}`}>
                         Delivered
                       </span>
                     </div>

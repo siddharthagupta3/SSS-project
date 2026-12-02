@@ -27,7 +27,7 @@ const OrderSuccessPage = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-      <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+      <div className="w-20 h-20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-md" style={{ background: 'rgba(16,185,129,0.16)', border: '1px solid rgba(52,211,153,0.3)' }}>
         <CheckIcon className="w-10 h-10" />
       </div>
 
@@ -48,7 +48,7 @@ const OrderSuccessPage = () => {
               <p className="font-mono font-bold text-sm text-white/90">#{order._id}</p>
             </div>
             <div>
-              <span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+              <span className="inline-block text-emerald-300 text-xs font-bold px-3 py-1 rounded-full" style={{ background: 'rgba(16,185,129,0.16)', border: '1px solid rgba(52,211,153,0.28)' }}>
                 Payment Verified • {order.paymentMethod}
               </span>
             </div>
@@ -93,7 +93,8 @@ const OrderSuccessPage = () => {
       <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
         <Link
           to="/my-orders"
-          className="bg-black text-white px-8 py-3 rounded-full text-sm font-semibold hover:bg-neutral-800 transition"
+          className="text-black px-8 py-3 rounded-full text-sm font-black hover:brightness-110 transition"
+          style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
         >
           View My Orders
         </Link>

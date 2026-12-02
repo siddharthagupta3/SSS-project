@@ -237,23 +237,24 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={otpLoading || otpDigits.join('').length !== 6}
-              className="w-full bg-black text-white py-3.5 rounded-full font-bold text-sm hover:bg-neutral-800 transition active:scale-95 disabled:opacity-50 shadow-md"
+              className="w-full text-black py-3.5 rounded-full font-black text-sm hover:brightness-110 transition active:scale-95 disabled:opacity-50 shadow-xl"
+              style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
             >
               {otpLoading ? 'Verifying...' : 'Confirm & Sign In'}
             </button>
           </form>
 
-          <div className="text-xs text-white/50 flex items-center justify-center gap-2">
+          <div className="text-xs text-white/60 flex items-center justify-center gap-2">
             <span>Didn't receive code?</span>
             {canResend ? (
-              <button onClick={handleResendLoginOTP} className="font-bold text-black hover:underline">Resend Code</button>
+              <button onClick={handleResendLoginOTP} className="font-bold text-[#F9A8D4] hover:underline">Resend Code</button>
             ) : (
               <span className="font-semibold text-white/40">Resend in {otpTimer}s</span>
             )}
           </div>
           <button
             onClick={() => { setStep('credentials'); setError(''); setOtpDigits(['', '', '', '', '', '']); }}
-            className="text-xs text-white/50 hover:text-black"
+            className="text-xs text-white/60 hover:text-[#F9A8D4] transition"
           >
             ← Back to Login
           </button>
@@ -269,7 +270,7 @@ const LoginPage = () => {
       <div className="w-full max-w-sm sm:max-w-md border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5"
         style={{ background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(12px)' }}>
         <div className="text-center">
-          <div className="w-11 h-11 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
+          <div className="w-11 h-11 text-black rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm" style={{ background: 'linear-gradient(135deg,#F9A8D4,#C084FC)' }}>
             <UserIcon className="w-5 h-5" />
           </div>
           <h1 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">Welcome to SHOP.CO</h1>
@@ -277,16 +278,16 @@ const LoginPage = () => {
         </div>
 
         {error && (
-          <div className="border border-red-500/40 text-red-400 text-xs p-3 rounded-xl font-medium">{error}</div>
+          <div className="border border-red-500/40 text-red-300 text-xs p-3 rounded-xl font-medium" style={{ background: 'rgba(239,68,68,0.12)' }}>{error}</div>
         )}
 
         {/* Google Sign-In */}
         <div className="w-full overflow-hidden">
           <div className="flex min-h-[44px] w-full justify-center overflow-hidden" ref={googleButtonRef} />
-          {!googleClientId && <p className="text-center text-xs text-red-600">Google Sign-In is not configured.</p>}
+          {!googleClientId && <p className="text-center text-xs text-red-400">Google Sign-In is not configured.</p>}
           {googleClientId && !googleReady && !googleLoading && (
             <button type="button" onClick={initializeGoogle}
-              className="mt-2 w-full rounded-full border border-white/20 py-2.5 text-sm font-bold text-white/90 hover:bg-neutral-50">
+              className="mt-2 w-full rounded-full border border-white/20 py-2.5 text-sm font-bold text-white/90 hover:bg-white/10 transition">
               Retry Google Sign-In
             </button>
           )}
@@ -294,28 +295,28 @@ const LoginPage = () => {
 
         <div className="relative flex items-center justify-center">
           <div className="border-t border-white/15 w-full" />
-          <span className="bg-transparent px-3 text-xs uppercase font-bold text-white/40 absolute">or continue with email</span>
+          <span className="px-3 text-xs uppercase font-bold text-white/40 absolute" style={{ background: '#1e0c39' }}>or continue with email</span>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-white/80 mb-1">Email Address</label>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
-              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-purple-400" style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}
+              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#C084FC]" style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.14)" }}
               placeholder="name@example.com" />
           </div>
           <div>
             <label className="block text-xs font-semibold text-white/80 mb-1">Password</label>
             <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
-              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-purple-400" style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}
+              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#C084FC]" style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.14)" }}
               placeholder="••••••••" />
           </div>
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-xs text-white/60">
+            <label className="flex items-center gap-2 text-xs text-white/70">
               <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
               Remember me
             </label>
-            <Link to="/forgot-password" className="text-xs font-semibold text-white/60 hover:text-black">Forgot password?</Link>
+            <Link to="/forgot-password" className="text-xs font-semibold text-[#C084FC] hover:text-[#F9A8D4] transition">Forgot password?</Link>
           </div>
 
           {/* Turnstile CAPTCHA — only shown when site key is set */}
@@ -324,14 +325,15 @@ const LoginPage = () => {
           )}
 
           <button type="submit" disabled={loading}
-            className="w-full bg-black text-white py-3 rounded-full font-bold text-sm hover:bg-neutral-800 transition active:scale-95 disabled:opacity-50 shadow-md">
+            className="w-full text-black py-3 rounded-full font-black text-sm hover:brightness-110 transition active:scale-95 disabled:opacity-50 shadow-xl"
+            style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>
             {loading ? 'Sending Code...' : 'Sign In'}
           </button>
         </form>
 
-        <p className="text-center text-xs text-white/50">
+        <p className="text-center text-xs text-white/60">
           New to SHOP.CO?{' '}
-          <Link to="/register" className="font-bold text-black hover:underline">Create an account</Link>
+          <Link to="/register" className="font-bold text-[#F9A8D4] hover:underline">Create an account</Link>
         </p>
       </div>
     </div>

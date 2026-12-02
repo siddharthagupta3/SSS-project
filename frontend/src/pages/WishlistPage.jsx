@@ -26,7 +26,7 @@ const WishlistPage = () => {
 
       {wishlist.length === 0 ? (
         <div className="border border-white/10 rounded-3xl p-16 text-center my-8">
-          <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-red-400" style={{ background: "rgba(239,68,68,0.15)" }}>
             <HeartIcon className="w-8 h-8" filled={false} />
           </div>
           <h2 className="text-xl font-bold text-white/90">Your wishlist is empty</h2>
@@ -35,7 +35,7 @@ const WishlistPage = () => {
           </p>
           <Link
             to="/shop"
-            className="mt-6 inline-block bg-black text-white px-8 py-3 rounded-full text-xs font-semibold hover:bg-neutral-800 transition"
+            className="mt-6 inline-block text-black px-8 py-3 rounded-full text-xs font-semibold hover:brightness-110 transition" style={{ background: "linear-gradient(135deg,#F5B041,#FFC107)" }}
           >
             Start Exploring
           </Link>
@@ -49,7 +49,8 @@ const WishlistPage = () => {
             return (
               <div
                 key={product._id}
-                className="group relative flex flex-col rounded-2xl border border-white/10 p-3 shadow-xs hover:shadow-md transition"
+                className="group relative flex flex-col rounded-2xl border border-white/15 p-3 shadow-lg hover:border-[#F9A8D4]/30 transition"
+                style={{ background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(8px)' }}
               >
                 {/* Image */}
                 <Link to={`/product/${product._id}`} className="relative aspect-square overflow-hidden rounded-xl bg-white/8">
@@ -63,7 +64,8 @@ const WishlistPage = () => {
                       e.preventDefault();
                       toggleWishlist(product);
                     }}
-                    className="absolute top-2 right-2 bg-white/90 p-2 rounded-full shadow-md text-red-500 hover:scale-110 active:scale-90 transition"
+                    className="absolute top-2 right-2 p-2 rounded-full shadow-md text-red-400 hover:scale-110 active:scale-90 transition"
+                    style={{ background: 'rgba(18,7,36,0.85)', border: '1px solid rgba(255,255,255,0.18)' }}
                     title="Remove from Wishlist"
                   >
                     <TrashIcon className="w-4 h-4" />
@@ -101,7 +103,8 @@ const WishlistPage = () => {
 
                   <button
                     onClick={() => handleMoveToCart(product)}
-                    className="mt-4 w-full bg-black text-white text-xs font-semibold py-2.5 rounded-full hover:bg-neutral-800 transition flex items-center justify-center gap-1.5"
+                    className="mt-4 w-full text-black text-xs font-black py-2.5 rounded-full hover:brightness-110 transition flex items-center justify-center gap-1.5"
+                    style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
                   >
                     <ShoppingBagIcon className="w-3.5 h-3.5" />
                     <span>Move to Cart</span>

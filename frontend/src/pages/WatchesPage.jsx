@@ -53,10 +53,10 @@ const WatchesPage = () => {
   const isYouTube = (url) => /youtube\.com|youtu\.be/i.test(url || '');
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 min-h-[75vh]">
       <div className="mb-8 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">SHOP.CO Videos</p>
-        <h1 className="mt-2 text-3xl font-black uppercase tracking-tight sm:text-4xl">Watch & Discover</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F9A8D4]">SHOP.CO Videos</p>
+        <h1 className="mt-2 text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">Watch & Discover</h1>
       </div>
 
       <div className="mb-8 mx-auto max-w-xl">
@@ -65,7 +65,8 @@ const WatchesPage = () => {
           value={search}
           onChange={(event) => { setSearch(event.target.value); setPage(1); }}
           placeholder="Search videos..."
-          className="w-full rounded-full border border-neutral-200 bg-neutral-100 px-5 py-3 text-sm outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+          className="w-full rounded-full border border-white/15 px-5 py-3 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-[#C084FC]"
+          style={{ background: 'rgba(255,255,255,0.08)' }}
         />
       </div>
 
@@ -73,30 +74,31 @@ const WatchesPage = () => {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, index) => (
             <div key={index} className="animate-pulse">
-              <div className="aspect-video rounded-2xl bg-neutral-200" />
-              <div className="mt-3 h-4 rounded bg-neutral-200" />
-              <div className="mt-2 h-3 w-2/3 rounded bg-neutral-100" />
+              <div className="aspect-video rounded-2xl bg-white/10" />
+              <div className="mt-3 h-4 rounded bg-white/10" />
+              <div className="mt-2 h-3 w-2/3 rounded bg-white/8" />
             </div>
           ))}
         </div>
       ) : videos.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-neutral-300 py-20 text-center">
-          <p className="text-sm font-semibold text-neutral-600">No videos found</p>
+        <div className="rounded-3xl border border-dashed border-white/20 py-20 text-center" style={{ background: 'rgba(255,255,255,0.03)' }}>
+          <p className="text-sm font-semibold text-white/60">No videos found</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((video) => (
             <article
               key={video._id}
-              className="group cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              className="group cursor-pointer overflow-hidden rounded-2xl border border-white/15 shadow-lg transition hover:-translate-y-1 hover:border-[#F9A8D4]/40"
+              style={{ background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(8px)' }}
               onClick={() => setActiveVideo(video)}
             >
-              <div className="relative aspect-video overflow-hidden bg-neutral-100">
+              <div className="relative aspect-video overflow-hidden bg-white/10">
                 {video.thumbnailUrl ? (
                   <img src={video.thumbnailUrl} alt={video.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-neutral-100 to-neutral-300">
-                    <span className="text-4xl text-neutral-700">▶</span>
+                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-purple-950 to-emerald-950">
+                    <span className="text-4xl text-[#F9A8D4]">▶</span>
                   </div>
                 )}
                 {video.duration > 0 && (
@@ -106,12 +108,12 @@ const WatchesPage = () => {
                 )}
               </div>
               <div className="p-4">
-                <h2 className="line-clamp-2 font-bold text-neutral-900">{video.title}</h2>
-                {video.description && <p className="mt-1 line-clamp-2 text-xs text-neutral-500">{video.description}</p>}
+                <h2 className="line-clamp-2 font-bold text-white">{video.title}</h2>
+                {video.description && <p className="mt-1 line-clamp-2 text-xs text-white/60">{video.description}</p>}
                 {video.tags?.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1">
                     {video.tags.slice(0, 4).map((tag) => (
-                      <span key={tag} className="rounded-full bg-neutral-100 px-2 py-1 text-[10px] font-semibold text-neutral-600">#{tag}</span>
+                      <span key={tag} className="rounded-full bg-white/10 px-2 py-1 text-[10px] font-semibold text-[#C084FC]">#{tag}</span>
                     ))}
                   </div>
                 )}
@@ -127,7 +129,8 @@ const WatchesPage = () => {
             <button
               key={index}
               onClick={() => setPage(index + 1)}
-              className={`h-9 w-9 rounded-full text-xs font-bold ${page === index + 1 ? 'bg-black text-white' : 'border border-neutral-200'}`}
+              className={`h-9 w-9 rounded-full text-xs font-bold transition ${page === index + 1 ? 'text-black' : 'border border-white/20 text-white/80 hover:bg-white/10'}`}
+              style={page === index + 1 ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' } : undefined}
             >
               {index + 1}
             </button>
@@ -136,11 +139,11 @@ const WatchesPage = () => {
       )}
 
       {activeVideo && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4" onClick={() => setActiveVideo(null)}>
-          <div className="w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl" onClick={(event) => event.stopPropagation()}>
-            <div className="flex items-center justify-between bg-white px-4 py-3">
-              <h2 className="line-clamp-1 pr-4 text-sm font-bold">{activeVideo.title}</h2>
-              <button onClick={() => setActiveVideo(null)} className="h-9 w-9 rounded-full border text-xl">×</button>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={() => setActiveVideo(null)}>
+          <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl" onClick={(event) => event.stopPropagation()}>
+            <div className="flex items-center justify-between px-4 py-3 text-white border-b border-white/10" style={{ background: 'rgba(18,7,36,0.96)' }}>
+              <h2 className="line-clamp-1 pr-4 text-sm font-bold text-white">{activeVideo.title}</h2>
+              <button onClick={() => setActiveVideo(null)} className="h-9 w-9 rounded-full border border-white/20 text-xl text-white hover:bg-white/10">×</button>
             </div>
             <div className="aspect-video">
               {isYouTube(activeVideo.videoUrl) ? (

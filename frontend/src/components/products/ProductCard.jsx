@@ -6,6 +6,9 @@ import { useWishlist } from '../../context/WishlistContext';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
+const PINK = '#F9A8D4';
+const PURP = '#C084FC';
+
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
@@ -62,6 +65,7 @@ const ProductCard = ({ product }) => {
     e.target.onerror = null;
     e.target.src = '/favicon.svg';
   };
+
   const rawImages = [
     ...(Array.isArray(product.images) ? product.images : []),
     product.image,
@@ -72,9 +76,16 @@ const ProductCard = ({ product }) => {
     : '/favicon.svg';
 
   return (
-    <div className="group relative flex flex-col rounded-2xl bg-white border border-neutral-200 p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+    <div
+      className="group relative flex flex-col rounded-2xl p-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-2xl"
+      style={{
+        background: 'rgba(255,255,255,0.05)',
+        border: '1px solid rgba(255,255,255,0.1)',
+        backdropFilter: 'blur(8px)',
+      }}
+    >
       {/* Image container */}
-      <Link to={`/product/${product._id}`} className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-100">
+      <Link to={`/product/${product._id}`} className="relative aspect-[3/4] w-full overflow-hidden rounded-xl" style={{ background: 'rgba(255,255,255,0.08)' }}>
         <img
           src={imageUrl}
           alt={product.title}
@@ -97,13 +108,14 @@ const ProductCard = ({ product }) => {
           </span>
         )}
 
-        {/* Wishlist Button (Flipkart Style) */}
+        {/* Wishlist Button */}
         <button
           onClick={handleWishlistToggle}
-          className="absolute top-2 right-2 bg-white/95 backdrop-blur-sm p-2.5 rounded-full shadow-lg text-neutral-600 hover:text-red-500 hover:scale-110 active:scale-90 transition z-10 border border-neutral-100"
+          className="absolute top-2 right-2 backdrop-blur-sm p-2.5 rounded-full shadow-lg hover:scale-110 active:scale-90 transition z-10"
+          style={{ background: 'rgba(10,5,20,0.75)', border: '1px solid rgba(255,255,255,0.15)' }}
           title={isFav ? 'Remove from Wishlist' : 'Add to Wishlist'}
         >
-          <HeartIcon className={`w-4.5 h-4.5 ${isFav ? 'text-red-500 fill-current' : ''}`} filled={isFav} />
+          <HeartIcon className={`w-4 h-4 ${isFav ? 'text-red-400' : 'text-white/60'}`} filled={isFav} />
         </button>
 
         {/* Stock Warning */}
@@ -124,10 +136,11 @@ const ProductCard = ({ product }) => {
         {product.stock > 0 && (
           <button
             onClick={handleQuickAdd}
-            className="absolute bottom-2 right-2 bg-black text-white p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg hover:scale-110 active:scale-95 z-10"
+            className="absolute bottom-2 right-2 text-black p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg hover:scale-110 active:scale-95 z-10"
+            style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
             title="Quick Add to Cart"
           >
-            <ShoppingBagIcon className="w-4.5 h-4.5" />
+            <ShoppingBagIcon className="w-4 h-4" />
           </button>
         )}
       </Link>
@@ -135,45 +148,47 @@ const ProductCard = ({ product }) => {
       {/* Product Details */}
       <div className="mt-3 flex flex-1 flex-col">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'rgba(255,255,255,0.4)' }}>
             {product.brand}
           </span>
-          <span className="text-[10px] font-black text-blue-600 italic">
+          <span className="text-[10px] font-black italic" style={{ color: PURP }}>
             ✦ ASSURED
           </span>
         </div>
 
         <Link to={`/product/${product._id}`} className="mt-1">
-          <h3 className="text-sm font-semibold text-neutral-900 line-clamp-2 group-hover:text-neutral-600 transition">
+          <h3 className="text-sm font-semibold text-white line-clamp-2 group-hover:text-white/80 transition">
             {product.title}
           </h3>
         </Link>
 
         {/* Rating */}
-        <div className="mt-1.5 flex items-center gap-1.5 text-xs text-neutral-500">
-          <span className="inline-flex items-center gap-0.5 bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded shadow-sm">
+        <div className="mt-1.5 flex items-center gap-1.5 text-xs" style={{ color: 'rgba(255,255,255,0.5)' }}>
+          <span className="inline-flex items-center gap-0.5 bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow-sm">
             <span>{product.rating?.toFixed(1) || '4.5'}</span>
             <StarIcon className="w-2.5 h-2.5" filled={true} />
           </span>
-          <span className="text-neutral-400">({product.numReviews || 0})</span>
+          <span style={{ color: 'rgba(255,255,255,0.4)' }}>({product.numReviews || 0})</span>
         </div>
 
         {/* Price */}
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-neutral-900">
+          <span className="text-lg font-bold text-white">
             ₹{effectivePrice.toLocaleString('en-IN')}
           </span>
           {hasDiscount && (
-            <span className="text-xs text-neutral-400 line-through">
+            <span className="text-xs line-through" style={{ color: 'rgba(255,255,255,0.35)' }}>
               ₹{product.price.toLocaleString('en-IN')}
             </span>
           )}
         </div>
+
         {product.stock > 0 ? (
           <button
             type="button"
             onClick={handleBuyNow}
-            className="mt-3 w-full rounded-full bg-emerald-600 py-2.5 text-xs font-black text-white hover:bg-emerald-700 active:scale-[0.98]"
+            className="mt-3 w-full rounded-full py-2.5 text-xs font-black text-black transition hover:brightness-110 active:scale-[0.98]"
+            style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
           >
             Buy Now
           </button>
@@ -181,7 +196,8 @@ const ProductCard = ({ product }) => {
           <button
             type="button"
             disabled
-            className="mt-3 w-full rounded-full bg-neutral-200 py-2.5 text-xs font-black text-neutral-500"
+            className="mt-3 w-full rounded-full py-2.5 text-xs font-black"
+            style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' }}
           >
             Out of Stock
           </button>

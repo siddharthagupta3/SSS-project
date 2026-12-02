@@ -253,7 +253,7 @@ const CheckoutPage = () => {
             Shipping & Payment
           </h1>
         </div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full">
+        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 px-3 py-1.5 rounded-full" style={{ background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.25)" }}>
           <ShieldCheckIcon className="w-4 h-4" />
           <span>SSL 256-Bit Encrypted & Razorpay Protected</span>
         </div>
@@ -286,7 +286,7 @@ const CheckoutPage = () => {
           <div className="lg:col-span-2">
             <label className="block text-xs font-semibold text-white/80 mb-2">Use a saved address</label>
             <select
-              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl"
+              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl" style={{ background: 'rgba(255,255,255,0.1)' }}
               defaultValue=""
               onChange={(e) => {
                 const selected = savedAddresses.find((item) => item._id === e.target.value);
@@ -315,7 +315,7 @@ const CheckoutPage = () => {
         )}
         
         {/* Full Indian Shipping Address Form */}
-        <div className="lg:col-span-2 space-y-6 border border-white/10 p-6 sm:p-8 rounded-3xl shadow-xs">
+        <div className="lg:col-span-2 space-y-6 border border-white/10 p-6 sm:p-8 rounded-3xl shadow-xs" style={{ background: 'rgba(10,5,20,0.6)' }}>
           <div className="flex items-center justify-between border-b pb-4">
             <div>
               <h2 className="text-lg font-bold text-white">Delivery Address Details</h2>
@@ -331,9 +331,14 @@ const CheckoutPage = () => {
                   onClick={() => setAddress({ ...address, addressType: type })}
                   className={`text-xs px-3 py-1 rounded-full font-bold transition ${
                     address.addressType === type
-                      ? 'bg-black text-white'
-                      : 'bg-white/8 text-white/60 hover:bg-white/8'
+                      ? 'text-black'
+                      : 'text-white/70 hover:text-white'
                   }`}
+                  style={
+                    address.addressType === type
+                      ? { background: 'linear-gradient(135deg,#F5B041,#FFC107)' }
+                      : { background: 'rgba(255,255,255,0.1)' }
+                  }
                 >
                   {type === 'Home' ? '🏠 Home' : '🏢 Work'}
                 </button>
@@ -350,7 +355,7 @@ const CheckoutPage = () => {
                 required
                 value={address.fullName}
                 onChange={handleInputChange}
-                className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black"
+                className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black" style={{ background: 'rgba(255,255,255,0.1)' }}
                 placeholder="Rohan Sharma"
               />
             </div>
@@ -358,7 +363,7 @@ const CheckoutPage = () => {
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1">10-Digit Mobile Number *</label>
               <div className="flex">
-                <span className="inline-flex items-center px-3 text-xs font-bold text-white/50 bg-white/8 rounded-l-xl border-r border-white/20">
+                <span className="inline-flex items-center px-3 text-xs font-bold text-white/50 rounded-l-xl border-r border-white/20" style={{ background: 'rgba(255,255,255,0.1)' }}>
                   +91
                 </span>
                 <input
@@ -368,7 +373,7 @@ const CheckoutPage = () => {
                   maxLength="10"
                   value={address.phone}
                   onChange={handleInputChange}
-                  className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-r-xl outline-none focus:ring-2 focus:ring-black font-mono"
+                  className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-r-xl outline-none focus:ring-2 focus:ring-black font-mono" style={{ background: 'rgba(255,255,255,0.1)' }}
                   placeholder="9876543210"
                 />
               </div>
@@ -386,7 +391,8 @@ const CheckoutPage = () => {
               required
               value={address.houseNumber}
               onChange={handleInputChange}
-              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black"
+              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#C084FC]"
+              style={{ background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.14)' }}
               placeholder="e.g. Flat 402, Tower B, Galaxy Heights"
             />
           </div>
@@ -402,7 +408,8 @@ const CheckoutPage = () => {
               required
               value={address.street}
               onChange={handleInputChange}
-              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black"
+              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#C084FC]"
+              style={{ background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.14)' }}
               placeholder="e.g. 100 Feet Road, 12th Main, Indiranagar"
             />
           </div>
@@ -417,7 +424,8 @@ const CheckoutPage = () => {
               name="landmark"
               value={address.landmark}
               onChange={handleInputChange}
-              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black"
+              className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#C084FC]"
+              style={{ background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.14)' }}
               placeholder="e.g. Near Metro Station / Opposite Axis Bank"
             />
           </div>
@@ -433,7 +441,7 @@ const CheckoutPage = () => {
                 maxLength="6"
                 value={address.postalCode}
                 onChange={handleInputChange}
-                className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black font-mono font-bold"
+                className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black font-mono font-bold" style={{ background: 'rgba(255,255,255,0.1)' }}
                 placeholder="560001"
               />
             </div>
@@ -446,7 +454,7 @@ const CheckoutPage = () => {
                 required
                 value={address.city}
                 onChange={handleInputChange}
-                className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black"
+                className="w-full text-sm text-white placeholder-white/40 px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black" style={{ background: 'rgba(255,255,255,0.1)' }}
                 placeholder="Bengaluru"
               />
             </div>
@@ -457,7 +465,7 @@ const CheckoutPage = () => {
                 name="state"
                 value={address.state}
                 onChange={handleInputChange}
-                className="w-full text-sm text-white placeholder-white/40 px-3 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black"
+                className="w-full text-sm text-white placeholder-white/40 px-3 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-black" style={{ background: 'rgba(255,255,255,0.1)' }}
               >
                 {INDIAN_STATES.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -468,9 +476,9 @@ const CheckoutPage = () => {
 
           {/* Delivery Estimator Badge */}
           {address.postalCode.length === 6 && (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3">
-              <TruckIcon className="w-5 h-5 text-emerald-600 shrink-0" />
-              <div className="text-xs text-emerald-900">
+            <div className="rounded-2xl p-3.5 flex items-center gap-3" style={{ background: "rgba(16,185,129,0.14)", border: "1px solid rgba(52,211,153,0.28)" }}>
+              <TruckIcon className="w-5 h-5 text-emerald-400 shrink-0" />
+              <div className="text-xs text-emerald-200">
                 <span className="font-bold">⚡ Express Delivery Available to PIN {address.postalCode}:</span>{' '}
                 Estimated arrival in <strong>2-3 business days</strong>. Free courier transit insurance included.
               </div>
@@ -491,52 +499,52 @@ const CheckoutPage = () => {
 
         {/* Order Review & Razorpay Pay Button */}
         <div className="lg:col-span-1">
-          <div className="border border-white/10 p-6 rounded-3xl space-y-6 sticky top-24 shadow-xs">
+          <div className="border border-white/10 p-6 rounded-3xl space-y-6 sticky top-24 shadow-xs" style={{ background: 'rgba(10,5,20,0.6)' }}>
             <h2 className="text-lg font-bold text-white border-b pb-3">Payment Summary</h2>
 
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between text-white/60">
+              <div className="flex justify-between text-white/65">
                 <span>Items Subtotal ({cartItems.length} items)</span>
                 <span className="font-semibold text-white">₹{cartSubtotal.toLocaleString('en-IN')}</span>
               </div>
               {promoDiscount > 0 && (
-                <div className="flex justify-between text-emerald-600 font-semibold">
+                <div className="flex justify-between text-emerald-400 font-semibold">
                   <span>Promo Discount (SHOP10)</span>
                   <span>-₹{promoDiscount.toLocaleString('en-IN')}</span>
                 </div>
               )}
-              <div className="flex justify-between text-white/60">
+              <div className="flex justify-between text-white/65">
                 <span>Express Delivery</span>
                 <span>
-                  {shippingFee === 0 ? <strong className="text-emerald-600">FREE</strong> : `₹${shippingFee}`}
+                  {shippingFee === 0 ? <strong className="text-emerald-400">FREE</strong> : `₹${shippingFee}`}
                 </span>
               </div>
-              <div className="flex justify-between text-white/60">
+              <div className="flex justify-between text-white/65">
                 <span>GST (5%)</span>
                 <span className="font-semibold text-white">₹{tax.toLocaleString('en-IN')}</span>
               </div>
-              <div className="border-t pt-3 flex justify-between text-base font-black text-white">
+              <div className="border-t border-white/15 pt-3 flex justify-between text-base font-black text-white">
                 <span>Total Amount Due</span>
-                <span>₹{total.toLocaleString('en-IN')}</span>
+                <span className="text-[#FFC107]">₹{total.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-black text-white py-4 rounded-full font-bold text-sm hover:bg-neutral-800 transition active:scale-95 disabled:opacity-50 shadow-xl flex items-center justify-center gap-2"
+              className="w-full text-black py-4 rounded-full font-black text-sm hover:brightness-110 transition active:scale-95 disabled:opacity-50 shadow-xl flex items-center justify-center gap-2" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
             >
-              <ShieldCheckIcon className="w-5 h-5 text-emerald-400" />
+              <ShieldCheckIcon className="w-5 h-5 text-black" />
               <span>{loading ? 'Opening Razorpay...' : `Pay ₹${total.toLocaleString('en-IN')} with Razorpay`}</span>
             </button>
 
-            <div className="space-y-2 text-[11px] text-white/50 pt-2 border-t">
-              <div className="flex items-center gap-1.5 text-white/80 font-semibold">
-                <CheckIcon className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="space-y-2 text-[11px] text-white/55 pt-2 border-t border-white/15">
+              <div className="flex items-center gap-1.5 text-white/85 font-semibold">
+                <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
                 <span>HMAC SHA-256 Server Signature Verification</span>
               </div>
-              <div className="flex items-center gap-1.5 text-white/80 font-semibold">
-                <CheckIcon className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="flex items-center gap-1.5 text-white/85 font-semibold">
+                <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Supports UPI, Cards, NetBanking & Wallets</span>
               </div>
             </div>
@@ -546,36 +554,37 @@ const CheckoutPage = () => {
       </form>
 
       {pendingPayment && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setPendingPayment(null)}>
-          <div className="w-full max-w-md overflow-hidden rounded-3xl bg-transparent shadow-2xl" onClick={(event) => event.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setPendingPayment(null)}>
+          <div className="w-full max-w-md overflow-hidden rounded-3xl shadow-2xl text-white" style={{ background: 'rgba(18,7,36,0.98)', border: '1px solid rgba(192,132,252,0.25)' }} onClick={(event) => event.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-600">Razorpay Secure Checkout</p>
-                <h2 className="mt-1 text-lg font-black">₹{total.toLocaleString('en-IN')}</h2>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#C084FC]">Razorpay Secure Checkout</p>
+                <h2 className="mt-1 text-lg font-black text-white">₹{total.toLocaleString('en-IN')}</h2>
               </div>
-              <button type="button" onClick={() => setPendingPayment(null)} className="h-10 w-10 rounded-full border border-white/15 text-xl">×</button>
+              <button type="button" onClick={() => setPendingPayment(null)} className="h-10 w-10 rounded-full border border-white/15 text-xl text-white/80 hover:bg-white/10">×</button>
             </div>
             <div className="p-5">
-              <p className="mb-3 text-xs font-bold text-white/50">Choose payment method</p>
+              <p className="mb-3 text-xs font-bold text-white/60">Choose payment method</p>
               <div className="grid grid-cols-3 gap-2">
                 {['UPI', 'Card', 'Netbanking'].map((method) => (
                   <button
                     key={method}
                     type="button"
                     onClick={() => setPaymentMethod(method)}
-                    className={`rounded-2xl border px-2 py-3 text-xs font-black ${
-                      paymentMethod === method ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-white/15 text-white/60'
+                    className={`rounded-2xl border px-2 py-3 text-xs font-black transition ${
+                      paymentMethod === method ? 'border-[#C084FC] text-[#F9A8D4]' : 'border-white/15 text-white/60 hover:text-white'
                     }`}
+                    style={paymentMethod === method ? { background: 'rgba(192,132,252,0.18)' } : undefined}
                   >
                     {method}
                   </button>
                 ))}
               </div>
               {paymentMethod === 'UPI' && (
-                <input required placeholder="yourname@upi" className="mt-4 w-full rounded-xl bg-white/8 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+                <input required placeholder="yourname@upi" className="mt-4 w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-600 text-white placeholder-white/40" style={{ background: 'rgba(255,255,255,0.1)' }} />
               )}
               {paymentMethod === 'Card' && (
-                <input required inputMode="numeric" maxLength="16" placeholder="Card number" className="mt-4 w-full rounded-xl bg-white/8 px-4 py-3 text-sm font-mono outline-none focus:ring-2 focus:ring-blue-600" />
+                <input required inputMode="numeric" maxLength="16" placeholder="Card number" className="mt-4 w-full rounded-xl px-4 py-3 text-sm font-mono outline-none focus:ring-2 focus:ring-blue-600 text-white placeholder-white/40" style={{ background: 'rgba(255,255,255,0.1)' }} />
               )}
               {paymentMethod === 'Netbanking' && (
                 <select className="mt-4 w-full rounded-xl bg-white/8 px-4 py-3 text-sm"><option>SBI</option><option>HDFC Bank</option><option>ICICI Bank</option></select>

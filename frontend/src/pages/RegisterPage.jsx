@@ -115,7 +115,7 @@ const RegisterPage = () => {
       <div className="max-w-md w-full border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(12px)" }}>
         
         <div className="text-center">
-          <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
+          <div className="w-12 h-12 text-black rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm" style={{ background: 'linear-gradient(135deg,#F9A8D4,#C084FC)' }}>
             <UserIcon className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-black uppercase tracking-tight text-white">
@@ -125,7 +125,7 @@ const RegisterPage = () => {
         </div>
 
         {error && (
-          <div className="border border-red-500/40 text-red-400 text-xs p-3 rounded-xl font-medium">
+          <div className="border border-red-500/40 text-red-300 text-xs p-3 rounded-xl font-medium" style={{ background: 'rgba(239,68,68,0.12)' }}>
             {error}
           </div>
         )}
@@ -195,21 +195,22 @@ const RegisterPage = () => {
             <div id="turnstile-register" className="flex justify-center" />
           )}
           {captchaError && (
-            <p className="text-xs text-red-600 text-center">{captchaError}</p>
+            <p className="text-xs text-red-400 text-center">{captchaError}</p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-black text-white py-3.5 rounded-full font-bold text-sm hover:bg-neutral-800 transition active:scale-95 disabled:opacity-50 shadow-md"
+            className="w-full text-black py-3.5 rounded-full font-black text-sm hover:brightness-110 transition active:scale-95 disabled:opacity-50 shadow-xl"
+            style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
           >
             {loading ? 'Generating Verification...' : 'Verify Gmail with OTP'}
           </button>
         </form>
 
-        <p className="text-center text-xs text-white/50">
+        <p className="text-center text-xs text-white/60">
           Already have an account?{' '}
-          <Link to="/login" className="font-bold text-black hover:underline">
+          <Link to="/login" className="font-bold text-[#F9A8D4] hover:underline">
             Log in
           </Link>
         </p>

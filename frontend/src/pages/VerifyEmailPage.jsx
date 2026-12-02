@@ -67,11 +67,11 @@ const VerifyEmailPage = () => {
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full border border-white/10 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6 text-center">
+    <div className="min-h-[75vh] flex items-center justify-center px-4 py-12" style={{ background: 'linear-gradient(to bottom, #2d1057, #1a0b2e, #0f2e2a)' }}>
+      <div className="max-w-md w-full border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center" style={{ background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(12px)' }}>
         
         {/* Envelope Icon */}
-        <div className="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto text-2xl shadow-sm">
+        <div className="w-16 h-16 text-[#F9A8D4] rounded-full flex items-center justify-center mx-auto text-2xl shadow-sm" style={{ background: 'rgba(249,168,212,0.14)', border: '1px solid rgba(249,168,212,0.28)' }}>
           📧
         </div>
 
@@ -79,21 +79,21 @@ const VerifyEmailPage = () => {
           <h1 className="text-2xl font-black uppercase tracking-tight text-white">
             Verify Your Gmail
           </h1>
-          <p className="text-xs text-white/50 mt-2">
+          <p className="text-xs text-white/55 mt-2">
             We have sent a 6-digit verification code to:
           </p>
-          <p className="font-bold text-sm text-white/90 mt-0.5">{email || 'your email'}</p>
+          <p className="font-bold text-sm text-[#F9A8D4] mt-0.5">{email || 'your email'}</p>
         </div>
 
         {error && (
-          <div className="border border-red-500/40 text-red-400 text-xs p-3 rounded-xl font-medium">
+          <div className="border border-red-500/40 text-red-300 text-xs p-3 rounded-xl font-medium" style={{ background: 'rgba(239,68,68,0.12)' }}>
             {error}
           </div>
         )}
 
         {successMsg && (
-          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs p-3 rounded-xl font-medium flex items-center justify-center gap-1.5">
-            <CheckIcon className="w-4 h-4 text-emerald-600" />
+          <div className="border border-emerald-500/35 text-emerald-300 text-xs p-3 rounded-xl font-medium flex items-center justify-center gap-1.5" style={{ background: 'rgba(16,185,129,0.14)' }}>
+            <CheckIcon className="w-4 h-4 text-emerald-400" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -128,7 +128,8 @@ const VerifyEmailPage = () => {
                       setOtp(pasted);
                     }
                   }}
-                  className="w-11 h-12 sm:w-12 sm:h-14 text-center text-xl font-bold rounded-xl bg-white/8 border border-white/15 outline-none focus:ring-2 focus:ring-black"
+                  className="w-11 h-12 sm:w-12 sm:h-14 text-center text-xl font-bold rounded-xl text-white border border-white/20 outline-none focus:ring-2 focus:ring-[#C084FC]"
+                  style={{ background: 'rgba(255,255,255,0.08)' }}
                 />
               ))}
             </div>
@@ -137,18 +138,18 @@ const VerifyEmailPage = () => {
           <button
             type="submit"
             disabled={loading || otp.length !== 6}
-            className="w-full bg-black text-white py-3.5 rounded-full font-bold text-sm hover:bg-neutral-800 transition active:scale-95 disabled:opacity-50 shadow-md"
+            className="w-full text-black py-3.5 rounded-full font-black text-sm hover:brightness-110 transition active:scale-95 disabled:opacity-50 shadow-xl" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
           >
             {loading ? 'Verifying Code...' : 'Verify Email & Continue'}
           </button>
         </form>
 
-        <div className="pt-2 text-xs text-white/50 flex items-center justify-center gap-2">
+        <div className="pt-2 text-xs text-white/60 flex items-center justify-center gap-2">
           <span>Didn't receive code?</span>
           {canResend ? (
             <button
               onClick={handleResend}
-              className="font-bold text-black hover:underline"
+              className="font-bold text-[#F9A8D4] hover:underline"
             >
               Resend OTP
             </button>
@@ -157,8 +158,8 @@ const VerifyEmailPage = () => {
           )}
         </div>
 
-        <div className="border-t pt-4">
-          <Link to="/shop" className="text-xs text-white/50 hover:text-black">
+        <div className="border-t border-white/15 pt-4">
+          <Link to="/shop" className="text-xs text-white/60 hover:text-[#F9A8D4] transition">
             Skip for now & browse store →
           </Link>
         </div>
