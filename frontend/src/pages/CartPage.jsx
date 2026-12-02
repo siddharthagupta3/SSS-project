@@ -19,6 +19,7 @@ const CartPage = () => {
   const [promoDiscount, setPromoDiscount] = useState(0);
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState('');
+  const [checkingOut, setCheckingOut] = useState(false);
 
   const handleApplyPromo = (e) => {
     e.preventDefault();
@@ -39,6 +40,8 @@ const CartPage = () => {
   const total = Math.max(0, cartSubtotal - promoDiscount + shippingFee + tax);
 
   const handleCheckoutClick = () => {
+    if (checkingOut) return;
+    setCheckingOut(true);
     if (!isAuthenticated) {
       navigate('/login?redirect=/checkout');
     } else {
@@ -153,21 +156,23 @@ const CartPage = () => {
 
                       {/* Quantity counter */}
                       <div
-                        className="flex items-center gap-3 rounded-full px-3 py-1.5 text-xs text-white"
+                        className="flex items-center gap-2 rounded-full px-2 py-1 text-xs text-white"
                         style={{ background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.14)' }}
                       >
                         <button
+                          type="button"
                           onClick={() => updateQuantity(item._id, item.quantity - 1)}
                           disabled={item.quantity <= 1}
-                          className="text-white/80 hover:text-[#F9A8D4] disabled:opacity-35 transition"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-white/85 hover:text-[#F9A8D4] hover:bg-white/10 active:scale-90 disabled:opacity-35 transition"
                           aria-label="Decrease quantity"
                         >
                           <MinusIcon className="w-3.5 h-3.5" />
                         </button>
-                        <span className="font-bold min-w-[16px] text-center">{item.quantity}</span>
+                        <span className="font-black min-w-[20px] text-center">{item.quantity}</span>
                         <button
+                          type="button"
                           onClick={() => updateQuantity(item._id, item.quantity + 1)}
-                          className="text-white/80 hover:text-[#F9A8D4] transition"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-white/85 hover:text-[#F9A8D4] hover:bg-white/10 active:scale-90 transition"
                           aria-label="Increase quantity"
                         >
                           <PlusIcon className="w-3.5 h-3.5" />
@@ -251,10 +256,11 @@ const CartPage = () => {
             {/* Checkout Button */}
             <button
               onClick={handleCheckoutClick}
-              className="w-full text-black py-4 rounded-full font-black text-sm flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-95 shadow-xl"
+              disabled={checkingOut}
+              className="w-full text-black py-4 rounded-full font-black text-sm flex items-center justify-center gap-2 hover:brightness-110 transition active:scale-95 shadow-xl disabled:opacity-60"
               style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
             >
-              <span>Go to Checkout</span>
+              <span>{checkingOut ? 'Opening Checkout...' : 'Go to Checkout'}</span>
               <ArrowRightIcon className="w-4 h-4" />
             </button>
           </div>

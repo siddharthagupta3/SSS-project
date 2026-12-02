@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import api from '../api/client';
 import { useAuth } from './AuthContext';
 
@@ -9,7 +9,18 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Sync cart from backend when user logs in
+  const cartItemsRef = useRef([]);
+  cartItemsRef.current = cartItems;
+
+  const qtyTimersRef = useRef({});
+  const qtyControllersRef = useRef({});
+  const qtySeqRef = useRef({});
+  const qtyRollbackRef = useRef({});
+  const removeLocksRef = useRef(new Set());
+  const addLocksRef = useRef(new Set());
+  const pendingAddPromisesRef = useRef(new Set());
+  const pendingTempOpsRef = useRef({});
+
   const fetchBackendCart = useCallback(async () => {
     if (!isAuthenticated) {
       setCartItems([]);
@@ -33,8 +44,71 @@ export const CartProvider = ({ children }) => {
     fetchBackendCart();
   }, [fetchBackendCart]);
 
-  const addToCart = async (product, quantity = 1, size = 'M', color = 'Standard') => {
-    if (isAuthenticated) {
+  useEffect(() => {
+    const timers = qtyTimersRef.current;
+    const controllers = qtyControllersRef.current;
+    return () => {
+      Object.values(timers).forEach((t) => clearTimeout(t));
+      Object.values(controllers).forEach((c) => c?.abort());
+    };
+  }, []);
+
+  const waitForCartSync = async () => {
+    if (pendingAddPromisesRef.current.size === 0) return;
+    await Promise.allSettled(Array.from(pendingAddPromisesRef.current));
+  };
+
+  // Optimistic instant add + single-flight background/awaitable sync
+  const addToCart = (product, quantity = 1, size = 'M', color = 'Standard') => {
+    if (!isAuthenticated) {
+      return Promise.reject(new Error('LOGIN_REQUIRED'));
+    }
+
+    const lockKey = `${product._id}_${size}_${color}`;
+    if (addLocksRef.current.has(lockKey)) {
+      return Promise.resolve();
+    }
+    addLocksRef.current.add(lockKey);
+
+    const prevSnapshot = cartItemsRef.current;
+    const effectivePrice = product.discountPrice > 0 ? product.discountPrice : product.price;
+    const existingItem = prevSnapshot.find(
+      (item) =>
+        (item.product?._id || item.product) === product._id &&
+        item.size === size &&
+        item.color === color
+    );
+    const tempId = existingItem
+      ? existingItem._id
+      : `temp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+    // Immediate UI update (0ms)
+    setCartItems((prev) => {
+      const idx = prev.findIndex(
+        (item) =>
+          (item.product?._id || item.product) === product._id &&
+          item.size === size &&
+          item.color === color
+      );
+      if (idx > -1) {
+        return prev.map((item, i) =>
+          i === idx ? { ...item, quantity: item.quantity + Number(quantity) } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          _id: tempId,
+          product,
+          quantity: Number(quantity),
+          size,
+          color,
+          price: effectivePrice,
+        },
+      ];
+    });
+
+    const syncPromise = (async () => {
       try {
         const res = await api.post('/cart', {
           productId: product._id,
@@ -43,47 +117,150 @@ export const CartProvider = ({ children }) => {
           color,
         });
         if (res.data.success && res.data.data?.items) {
-          setCartItems(res.data.data.items);
+          const serverItems = res.data.data.items;
+          const pendingOp = pendingTempOpsRef.current[tempId];
+          delete pendingTempOpsRef.current[tempId];
+
+          const matched = serverItems.find(
+            (item) =>
+              (item.product?._id || item.product) === product._id &&
+              item.size === size &&
+              item.color === color
+          );
+
+          if (pendingOp && matched) {
+            if (pendingOp.deleted) {
+              setCartItems(serverItems.filter((i) => i._id !== matched._id));
+              await api.delete(`/cart/${matched._id}`);
+              return;
+            }
+            if (pendingOp.quantity && pendingOp.quantity !== matched.quantity) {
+              setCartItems(
+                serverItems.map((i) =>
+                  i._id === matched._id ? { ...i, quantity: pendingOp.quantity } : i
+                )
+              );
+              const putRes = await api.put(`/cart/${matched._id}`, {
+                quantity: pendingOp.quantity,
+              });
+              if (putRes.data.success && putRes.data.data?.items) {
+                setCartItems(putRes.data.data.items);
+              }
+              return;
+            }
+          }
+
+          setCartItems(serverItems);
         }
       } catch (err) {
+        delete pendingTempOpsRef.current[tempId];
+        setCartItems(prevSnapshot);
         throw new Error(err.response?.data?.message || 'Could not add product to cart');
+      } finally {
+        addLocksRef.current.delete(lockKey);
+        pendingAddPromisesRef.current.delete(syncPromise);
       }
-    } else {
-      throw new Error('LOGIN_REQUIRED');
-    }
+    })();
+
+    pendingAddPromisesRef.current.add(syncPromise);
+    return syncPromise;
   };
 
-  const updateQuantity = async (itemId, quantity) => {
+  // Instant optimistic quantity update + single-flight debounced sync (one response per burst)
+  const updateQuantity = (itemId, quantity) => {
+    const targetQty = Math.max(1, Number(quantity));
     if (quantity < 1) return;
 
-    if (isAuthenticated) {
+    if (!qtyRollbackRef.current[itemId]) {
+      qtyRollbackRef.current[itemId] = cartItemsRef.current;
+    }
+
+    // Immediate UI update (0ms)
+    setCartItems((prev) =>
+      prev.map((item) => (item._id === itemId ? { ...item, quantity: targetQty } : item))
+    );
+
+    if (!isAuthenticated) return;
+
+    if (String(itemId).startsWith('temp_')) {
+      pendingTempOpsRef.current[itemId] = {
+        ...(pendingTempOpsRef.current[itemId] || {}),
+        quantity: targetQty,
+      };
+      return;
+    }
+
+    if (qtyTimersRef.current[itemId]) {
+      clearTimeout(qtyTimersRef.current[itemId]);
+    }
+
+    const seq = (qtySeqRef.current[itemId] || 0) + 1;
+    qtySeqRef.current[itemId] = seq;
+
+    qtyTimersRef.current[itemId] = setTimeout(async () => {
+      if (qtyControllersRef.current[itemId]) {
+        qtyControllersRef.current[itemId].abort();
+      }
+      const controller = new AbortController();
+      qtyControllersRef.current[itemId] = controller;
+
       try {
-        const res = await api.put(`/cart/${itemId}`, { quantity });
-        if (res.data.success && res.data.data?.items) {
+        const res = await api.put(
+          `/cart/${itemId}`,
+          { quantity: targetQty },
+          { signal: controller.signal }
+        );
+        if (qtySeqRef.current[itemId] === seq && res.data.success && res.data.data?.items) {
           setCartItems(res.data.data.items);
+          delete qtyRollbackRef.current[itemId];
         }
       } catch (err) {
+        if (err.name === 'CanceledError' || err.code === 'ERR_CANCELED') return;
         console.error('Update quantity failed:', err.message);
+        if (qtySeqRef.current[itemId] === seq && qtyRollbackRef.current[itemId]) {
+          setCartItems(qtyRollbackRef.current[itemId]);
+          delete qtyRollbackRef.current[itemId];
+        }
       }
-    } else {
-      setCartItems((prev) =>
-        prev.map((item) => (item._id === itemId ? { ...item, quantity } : item))
-      );
-    }
+    }, 240);
   };
 
   const removeFromCart = async (itemId) => {
-    if (isAuthenticated) {
-      try {
-        const res = await api.delete(`/cart/${itemId}`);
-        if (res.data.success && res.data.data?.items) {
-          setCartItems(res.data.data.items);
-        }
-      } catch (err) {
-        console.error('Remove item failed:', err.message);
+    if (removeLocksRef.current.has(itemId)) return;
+    removeLocksRef.current.add(itemId);
+
+    if (qtyTimersRef.current[itemId]) {
+      clearTimeout(qtyTimersRef.current[itemId]);
+      delete qtyTimersRef.current[itemId];
+    }
+    if (qtyControllersRef.current[itemId]) {
+      qtyControllersRef.current[itemId].abort();
+    }
+
+    const prevSnapshot = cartItemsRef.current;
+    setCartItems((prev) => prev.filter((item) => item._id !== itemId));
+
+    if (!isAuthenticated) {
+      removeLocksRef.current.delete(itemId);
+      return;
+    }
+
+    if (String(itemId).startsWith('temp_')) {
+      pendingTempOpsRef.current[itemId] = { deleted: true };
+      removeLocksRef.current.delete(itemId);
+      return;
+    }
+
+    try {
+      const res = await api.delete(`/cart/${itemId}`);
+      if (res.data.success && res.data.data?.items) {
+        setCartItems(res.data.data.items);
       }
-    } else {
-      setCartItems((prev) => prev.filter((item) => item._id !== itemId));
+    } catch (err) {
+      console.error('Remove item failed:', err.message);
+      setCartItems(prevSnapshot);
+    } finally {
+      removeLocksRef.current.delete(itemId);
     }
   };
 
@@ -117,6 +294,7 @@ export const CartProvider = ({ children }) => {
         removeFromCart,
         clearCart,
         fetchBackendCart,
+        waitForCartSync,
       }}
     >
       {children}

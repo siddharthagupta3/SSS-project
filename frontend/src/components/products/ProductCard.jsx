@@ -1,12 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { StarIcon, ShoppingBagIcon, HeartIcon } from '../common/Icons';
+import { StarIcon, ShoppingBagIcon, HeartIcon, CheckIcon } from '../common/Icons';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-const PINK = '#F9A8D4';
 const PURP = '#C084FC';
 
 const ProductCard = ({ product }) => {
@@ -14,6 +13,9 @@ const ProductCard = ({ product }) => {
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  const [quickAdded, setQuickAdded] = useState(false);
+  const [buying, setBuying] = useState(false);
 
   const effectivePrice = product.discountPrice > 0 ? product.discountPrice : product.price;
   const hasDiscount = product.discountPrice > 0 && product.discountPrice < product.price;
@@ -30,12 +32,19 @@ const ProductCard = ({ product }) => {
       navigate('/login', { state: { from: { pathname: `/product/${product._id}` } } });
       return;
     }
-    addToCart(product, 1, product.sizes?.[0] || 'M', product.colors?.[0] || 'Standard');
+    if (quickAdded) return;
+    setQuickAdded(true);
+    addToCart(product, 1, product.sizes?.[0] || 'M', product.colors?.[0] || 'Standard')
+      .catch((err) => {
+        if (err.message !== 'LOGIN_REQUIRED') window.alert(err.message || 'Could not add to cart');
+      });
+    setTimeout(() => setQuickAdded(false), 1200);
   };
 
   const handleBuyNow = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    if (buying) return;
     if (!isAuthenticated) {
       localStorage.setItem('sss_pending_buy', JSON.stringify({
         productId: product._id,
@@ -46,9 +55,13 @@ const ProductCard = ({ product }) => {
       navigate('/login', { state: { from: { pathname: `/product/${product._id}` } } });
       return;
     }
+    setBuying(true);
+    // Optimistic instant add + immediate navigation to /cart (0ms perceived delay)
     addToCart(product, 1, product.sizes?.[0] || 'M', product.colors?.[0] || 'Standard')
-      .then(() => navigate('/cart'))
-      .catch((err) => window.alert(err.message || 'Could not start checkout'));
+      .catch((err) => {
+        if (err.message !== 'LOGIN_REQUIRED') window.alert(err.message || 'Could not start checkout');
+      });
+    navigate('/cart');
   };
 
   const handleWishlistToggle = (e) => {
@@ -111,7 +124,7 @@ const ProductCard = ({ product }) => {
         {/* Wishlist Button */}
         <button
           onClick={handleWishlistToggle}
-          className="absolute top-2 right-2 backdrop-blur-sm p-2.5 rounded-full shadow-lg hover:scale-110 active:scale-90 transition z-10"
+          className="absolute top-2 right-2 backdrop-blur-sm p-2.5 rounded-full shadow-lg hover:scale-110 active:scale-75 transition z-10"
           style={{ background: 'rgba(10,5,20,0.75)', border: '1px solid rgba(255,255,255,0.15)' }}
           title={isFav ? 'Remove from Wishlist' : 'Add to Wishlist'}
         >
@@ -136,11 +149,16 @@ const ProductCard = ({ product }) => {
         {product.stock > 0 && (
           <button
             onClick={handleQuickAdd}
-            className="absolute bottom-2 right-2 text-black p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg hover:scale-110 active:scale-95 z-10"
-            style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
+            className="absolute bottom-2 right-2 p-2.5 rounded-full opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 shadow-lg hover:scale-110 active:scale-75 z-10"
+            style={{
+              background: quickAdded
+                ? 'linear-gradient(135deg,#10B981,#34D399)'
+                : 'linear-gradient(135deg,#F5B041,#FFC107)',
+              color: '#000',
+            }}
             title="Quick Add to Cart"
           >
-            <ShoppingBagIcon className="w-4 h-4" />
+            {quickAdded ? <CheckIcon className="w-4 h-4" /> : <ShoppingBagIcon className="w-4 h-4" />}
           </button>
         )}
       </Link>
@@ -186,11 +204,12 @@ const ProductCard = ({ product }) => {
         {product.stock > 0 ? (
           <button
             type="button"
+            disabled={buying}
             onClick={handleBuyNow}
-            className="mt-3 w-full rounded-full py-2.5 text-xs font-black text-black transition hover:brightness-110 active:scale-[0.98]"
+            className="mt-3 w-full rounded-full py-2.5 text-xs font-black text-black transition hover:brightness-110 active:scale-95 disabled:opacity-60"
             style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
           >
-            Buy Now
+            {buying ? 'Opening Cart...' : 'Buy Now'}
           </button>
         ) : (
           <button

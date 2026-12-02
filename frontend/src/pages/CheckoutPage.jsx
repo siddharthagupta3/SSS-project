@@ -31,7 +31,7 @@ const loadRazorpayScript = () => {
 };
 
 const CheckoutPage = () => {
-  const { cartItems, cartSubtotal, clearCart } = useCart();
+  const { cartItems, cartSubtotal, clearCart, waitForCartSync } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -143,9 +143,13 @@ const CheckoutPage = () => {
       return;
     }
 
+    if (loading) return;
     setLoading(true);
 
     try {
+      // Ensure any optimistic background cart sync finishes before creating order
+      await waitForCartSync();
+
       // Optionally save address to user profile
       if (saveAddressForFuture) {
         api.post('/users/addresses', { ...address, isDefault: true })

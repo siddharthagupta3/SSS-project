@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import api from '../api/client';
 import { useAuth } from './AuthContext';
 
@@ -8,8 +8,8 @@ export const WishlistProvider = ({ children }) => {
   const { isAuthenticated } = useAuth();
   const [wishlist, setWishlist] = useState([]);
   const [loading, setLoading] = useState(false);
+  const inFlightRef = useRef(new Set());
 
-  // Load wishlist on auth change
   useEffect(() => {
     const fetchWishlist = async () => {
       if (isAuthenticated) {
@@ -33,25 +33,38 @@ export const WishlistProvider = ({ children }) => {
   }, [isAuthenticated]);
 
   const toggleWishlist = async (product) => {
+    if (!isAuthenticated) {
+      throw new Error('LOGIN_REQUIRED');
+    }
+
     const productId = product._id || product;
+    if (inFlightRef.current.has(productId)) return;
+    inFlightRef.current.add(productId);
+
     const isPresent = wishlist.some((item) => (item._id || item) === productId);
 
-    if (isAuthenticated) {
-      try {
-        const res = await api.post(`/auth/wishlist/${productId}`);
-        if (res.data.success) {
-          if (isPresent) {
-            setWishlist((prev) => prev.filter((item) => (item._id || item) !== productId));
-          } else {
-            setWishlist((prev) => [...prev, product]);
-          }
-          return res.data.isWishlisted;
-        }
-      } catch (err) {
-        console.error('Toggle wishlist failed:', err.message);
+    // Optimistic instant heart toggle
+    setWishlist((prev) =>
+      isPresent
+        ? prev.filter((item) => (item._id || item) !== productId)
+        : [...prev, product]
+    );
+
+    try {
+      const res = await api.post(`/auth/wishlist/${productId}`);
+      if (res.data.success) {
+        return res.data.isWishlisted;
       }
-    } else {
-      throw new Error('LOGIN_REQUIRED');
+    } catch (err) {
+      console.error('Toggle wishlist failed:', err.message);
+      // Rollback on failure
+      setWishlist((prev) =>
+        isPresent
+          ? [...prev, product]
+          : prev.filter((item) => (item._id || item) !== productId)
+      );
+    } finally {
+      inFlightRef.current.delete(productId);
     }
   };
 

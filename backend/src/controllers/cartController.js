@@ -92,8 +92,7 @@ const addToCart = async (req, res, next) => {
     }
 
     await cart.save();
-
-    const populatedCart = await Cart.findById(cart._id).populate({
+    await cart.populate({
       path: 'items.product',
       select: 'title price discountPrice images stock brand category',
     });
@@ -101,7 +100,7 @@ const addToCart = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Item added to cart',
-      data: populatedCart,
+      data: cart,
     });
   } catch (error) {
     next(error);
@@ -143,8 +142,7 @@ const updateCartItem = async (req, res, next) => {
 
     item.quantity = Number(quantity);
     await cart.save();
-
-    const populatedCart = await Cart.findById(cart._id).populate({
+    await cart.populate({
       path: 'items.product',
       select: 'title price discountPrice images stock brand category',
     });
@@ -152,7 +150,7 @@ const updateCartItem = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Cart updated',
-      data: populatedCart,
+      data: cart,
     });
   } catch (error) {
     next(error);
@@ -176,8 +174,7 @@ const removeCartItem = async (req, res, next) => {
 
     cart.items = cart.items.filter((item) => item._id.toString() !== itemId);
     await cart.save();
-
-    const populatedCart = await Cart.findById(cart._id).populate({
+    await cart.populate({
       path: 'items.product',
       select: 'title price discountPrice images stock brand category',
     });
@@ -185,7 +182,7 @@ const removeCartItem = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Item removed from cart',
-      data: populatedCart,
+      data: cart,
     });
   } catch (error) {
     next(error);

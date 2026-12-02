@@ -1,9 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 const CATEGORIES = ['T-Shirts', 'Shirts', 'Jeans', 'Pants', 'Cargo Pants', 'Jackets', 'Hoodies', 'Shoes', 'Watches', 'Accessories', 'Groceries'];
+
+const Spinner = () => (
+  <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+  </svg>
+);
 
 const SellerPage = () => {
   const { isAuthenticated, user } = useAuth();
@@ -19,6 +26,20 @@ const SellerPage = () => {
   });
   const [generatingDescription, setGeneratingDescription] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
+
+  // Single-flight locks + loading states so rapid double/triple clicks NEVER duplicate uploads
+  const [submittingProduct, setSubmittingProduct] = useState(false);
+  const [submittingVideo, setSubmittingVideo] = useState(false);
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [deletingId, setDeletingId] = useState('');
+  const [updatingOrderId, setUpdatingOrderId] = useState('');
+
+  const productLockRef = useRef(false);
+  const videoLockRef = useRef(false);
+  const editLockRef = useRef(false);
+  const deleteLockRef = useRef(new Set());
+  const imageInputRef = useRef(null);
+  const videoInputRef = useRef(null);
 
   const loadProducts = async () => {
     if (!isAuthenticated) return;
@@ -63,6 +84,9 @@ const SellerPage = () => {
 
   const submitProduct = async (event) => {
     event.preventDefault();
+    if (productLockRef.current) return;
+    productLockRef.current = true;
+    setSubmittingProduct(true);
     setError('');
     setMessage('');
     try {
@@ -79,17 +103,26 @@ const SellerPage = () => {
         images: upload.data.data,
       });
       sessionStorage.removeItem('new_arrivals_cache');
-      setMessage('Product uploaded and published publicly');
+      setMessage('Product uploaded and published publicly!');
       setForm({ title: '', description: '', category: 'T-Shirts', price: '', stock: 20 });
       setImageFiles([]);
+      if (imageInputRef.current) imageInputRef.current.value = '';
       loadProducts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Unable to upload product');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      productLockRef.current = false;
+      setSubmittingProduct(false);
     }
   };
 
   const submitVideo = async (event) => {
     event.preventDefault();
+    if (videoLockRef.current) return;
+    videoLockRef.current = true;
+    setSubmittingVideo(true);
     setError('');
     setMessage('');
     try {
@@ -102,15 +135,24 @@ const SellerPage = () => {
       await api.post('/videos/seller/upload', data, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-      setMessage('Video uploaded and published publicly');
+      setMessage('Video uploaded and published publicly!');
       setVideoFile(null);
+      if (videoInputRef.current) videoInputRef.current.value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Unable to upload video');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      videoLockRef.current = false;
+      setSubmittingVideo(false);
     }
   };
 
   const deleteProduct = async (productId) => {
+    if (deleteLockRef.current.has(productId)) return;
     if (!window.confirm('Delete this product publicly?')) return;
+    deleteLockRef.current.add(productId);
+    setDeletingId(productId);
     try {
       await api.delete(`/products/${productId}`);
       sessionStorage.removeItem('new_arrivals_cache');
@@ -118,10 +160,14 @@ const SellerPage = () => {
       setMessage('Product deleted');
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to delete product');
+    } finally {
+      deleteLockRef.current.delete(productId);
+      setDeletingId('');
     }
   };
 
   const generateDescription = async () => {
+    if (generatingDescription) return;
     if (!form.title.trim()) {
       setError('Enter a product title before generating a description');
       return;
@@ -150,6 +196,9 @@ const SellerPage = () => {
 
   const saveProductEdit = async (event) => {
     event.preventDefault();
+    if (editLockRef.current) return;
+    editLockRef.current = true;
+    setSavingEdit(true);
     try {
       await api.put(`/products/${editingProduct._id}`, {
         title: editingProduct.title,
@@ -165,18 +214,25 @@ const SellerPage = () => {
       setMessage('Product updated');
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to update product');
+    } finally {
+      editLockRef.current = false;
+      setSavingEdit(false);
     }
   };
 
   const updateOrderStatus = async (orderId, orderStatus) => {
+    if (updatingOrderId === orderId) return;
+    setUpdatingOrderId(orderId);
+    setOrders((current) => current.map((order) =>
+      order._id === orderId ? { ...order, orderStatus } : order
+    ));
     try {
       await api.put(`/orders/seller/${orderId}/status`, { orderStatus });
-      setOrders((current) => current.map((order) =>
-        order._id === orderId ? { ...order, orderStatus } : order
-      ));
       setMessage(`Order marked ${orderStatus}`);
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to update order');
+    } finally {
+      setUpdatingOrderId('');
     }
   };
 
@@ -194,11 +250,12 @@ const SellerPage = () => {
   };
 
   const updateStock = async (productId, stock) => {
+    const nextStock = Math.max(0, Number(stock));
+    setProducts((current) => current.map((item) =>
+      item._id === productId ? { ...item, stock: nextStock } : item
+    ));
     try {
-      await api.put(`/products/${productId}`, { stock: Math.max(0, Number(stock)) });
-      setProducts((current) => current.map((item) =>
-        item._id === productId ? { ...item, stock: Number(stock) } : item
-      ));
+      await api.put(`/products/${productId}`, { stock: nextStock });
       setMessage('Stock updated');
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to update stock');
@@ -240,19 +297,28 @@ const SellerPage = () => {
               type="button"
               onClick={generateDescription}
               disabled={generatingDescription}
-              className="rounded-full border border-[#C084FC]/40 px-4 py-2 text-xs font-black text-[#C084FC] hover:bg-purple-500/20 disabled:opacity-60 transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C084FC]/40 px-4 py-2 text-xs font-black text-[#C084FC] hover:bg-purple-500/20 disabled:opacity-60 transition"
               style={{ background: 'rgba(192,132,252,0.12)' }}
             >
-              {generatingDescription ? 'Generating...' : 'Auto-Generate Description'}
+              {generatingDescription && <Spinner />}
+              <span>{generatingDescription ? 'Generating...' : 'Auto-Generate Description'}</span>
             </button>
           </div>
           <textarea name="description" value={form.description} onChange={updateField} required placeholder="Full product description" className="min-h-28 w-full rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#C084FC]" />
         </div>
         <label className="text-xs font-black text-white/80 md:col-span-2">
           Product images
-          <input type="file" accept="image/jpeg,image/png,image/webp" multiple required onChange={(event) => setImageFiles([...event.target.files])} className="mt-2" />
+          <input ref={imageInputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple required onChange={(event) => setImageFiles([...event.target.files])} className="mt-2" />
         </label>
-        <button className="rounded-full px-5 py-3 text-sm font-black text-black md:col-span-2 hover:brightness-110 transition" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>Publish Product Publicly</button>
+        <button
+          type="submit"
+          disabled={submittingProduct}
+          className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-black text-black md:col-span-2 hover:brightness-110 transition disabled:opacity-60"
+          style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
+        >
+          {submittingProduct && <Spinner />}
+          <span>{submittingProduct ? 'Uploading Images & Publishing...' : 'Publish Product Publicly'}</span>
+        </button>
       </form>
 
       <form onSubmit={submitVideo} className="mt-6 grid gap-4 rounded-3xl border border-white/15 p-5 md:grid-cols-2" style={{ background: 'rgba(255,255,255,0.04)' }}>
@@ -264,9 +330,17 @@ const SellerPage = () => {
         <textarea name="description" value={form.description} onChange={updateField} required placeholder="Video description" className="min-h-28 rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/40 px-4 py-3 text-sm md:col-span-2 outline-none focus:ring-2 focus:ring-[#C084FC]" />
         <label className="text-xs font-black text-white/80 md:col-span-2">
           Product video
-          <input type="file" accept="video/mp4,video/webm" required onChange={(event) => setVideoFile(event.target.files?.[0] || null)} className="mt-2" />
+          <input ref={videoInputRef} type="file" accept="video/mp4,video/webm" required onChange={(event) => setVideoFile(event.target.files?.[0] || null)} className="mt-2" />
         </label>
-        <button className="rounded-full px-5 py-3 text-sm font-black text-black md:col-span-2 hover:brightness-110 transition" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>Publish Video Publicly</button>
+        <button
+          type="submit"
+          disabled={submittingVideo}
+          className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-black text-black md:col-span-2 hover:brightness-110 transition disabled:opacity-60"
+          style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
+        >
+          {submittingVideo && <Spinner />}
+          <span>{submittingVideo ? 'Uploading Video...' : 'Publish Video Publicly'}</span>
+        </button>
       </form>
 
       <div className="mt-8">
@@ -293,7 +367,14 @@ const SellerPage = () => {
                     <input type="number" min="0" defaultValue={product.stock} onBlur={(event) => updateStock(product._id, event.target.value)} className="mt-1 w-full rounded-xl bg-white/8 border border-white/15 text-white px-3 py-2 text-sm" />
                   </label>
                   <button type="button" onClick={() => setEditingProduct({ ...product })} className="mt-5 rounded-xl bg-white/10 px-3 py-2 text-xs font-black text-white hover:bg-white/20">Edit</button>
-                  <button type="button" onClick={() => deleteProduct(product._id)} className="mt-5 rounded-xl bg-red-500/15 px-3 py-2 text-xs font-black text-red-400 hover:bg-red-500/25">Delete</button>
+                  <button
+                    type="button"
+                    disabled={deletingId === product._id}
+                    onClick={() => deleteProduct(product._id)}
+                    className="mt-5 rounded-xl bg-red-500/15 px-3 py-2 text-xs font-black text-red-400 hover:bg-red-500/25 disabled:opacity-50"
+                  >
+                    {deletingId === product._id ? '...' : 'Delete'}
+                  </button>
                 </div>
               </div>
             </div>
@@ -313,8 +394,9 @@ const SellerPage = () => {
                   <strong className="text-white">#{order._id.slice(-8).toUpperCase()}</strong>
                   <select
                     value={order.orderStatus}
+                    disabled={updatingOrderId === order._id}
                     onChange={(event) => updateOrderStatus(order._id, event.target.value)}
-                    className="rounded-xl bg-white/10 border border-white/15 text-white px-3 py-2 text-xs font-bold"
+                    className="rounded-xl bg-white/10 border border-white/15 text-white px-3 py-2 text-xs font-bold disabled:opacity-60"
                   >
                     {['Pending', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled'].map((status) => (
                       <option key={status}>{status}</option>
@@ -350,7 +432,15 @@ const SellerPage = () => {
             </div>
             <div className="mt-5 flex justify-end gap-2">
               <button type="button" onClick={() => setEditingProduct(null)} className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">Cancel</button>
-              <button type="submit" className="rounded-full px-5 py-2.5 text-sm font-black text-black" style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}>Save Changes</button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-black text-black disabled:opacity-60"
+                style={{ background: 'linear-gradient(135deg,#F5B041,#FFC107)' }}
+              >
+                {savingEdit && <Spinner />}
+                <span>{savingEdit ? 'Saving...' : 'Save Changes'}</span>
+              </button>
             </div>
           </form>
         </div>

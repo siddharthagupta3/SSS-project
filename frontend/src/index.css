@@ -170,6 +170,43 @@ input[type="file"]::file-selector-button {
   background: rgba(249, 168, 212, 0.55);
 }
 
+/* Instant tactile button responsiveness (zero 300ms mobile delay + press physics) */
+button,
+a,
+[role="button"],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease, box-shadow 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+button:not(:disabled):active,
+[role="button"]:active,
+a[class*="rounded-"]:active {
+  transform: scale(0.95) !important;
+  filter: brightness(0.92);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(249, 168, 212, 0.75);
+  outline-offset: 2px;
+}
+
 /* Mobile touch targets optimization */
 @media (max-width: 640px) {
   button {

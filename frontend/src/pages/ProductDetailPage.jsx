@@ -30,6 +30,7 @@ const ProductDetailPage = () => {
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
+  const [buying, setBuying] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   // Flipkart PIN Code Delivery Checker State
@@ -101,18 +102,19 @@ const ProductDetailPage = () => {
   };
 
   const handleAddToCart = async () => {
-    if (!product || product.stock === 0) return false;
+    if (!product || product.stock === 0 || adding) return false;
     if (!isAuthenticated) {
       navigate('/login', { state: { from: { pathname: `/product/${product._id}` } } });
       return false;
     }
     setAdding(true);
+    setToastMessage('Added to cart!');
+    setTimeout(() => setToastMessage(''), 2200);
     try {
       await addToCart(product, quantity, selectedSize, selectedColor);
-      setToastMessage('Added to cart!');
-      setTimeout(() => setToastMessage(''), 2500);
       return true;
     } catch (err) {
+      setToastMessage('');
       alert(err.message || 'Could not add to cart');
       return false;
     } finally {
@@ -120,7 +122,8 @@ const ProductDetailPage = () => {
     }
   };
 
-  const handleBuyNow = async () => {
+  const handleBuyNow = () => {
+    if (!product || product.stock === 0 || buying) return;
     if (!isAuthenticated) {
       localStorage.setItem('sss_pending_buy', JSON.stringify({
         productId: product._id,
@@ -131,8 +134,11 @@ const ProductDetailPage = () => {
       navigate('/login', { state: { from: { pathname: `/product/${product._id}` } } });
       return;
     }
-    const added = await handleAddToCart();
-    if (added) navigate('/cart');
+    setBuying(true);
+    addToCart(product, quantity, selectedSize, selectedColor).catch((err) => {
+      if (err.message !== 'LOGIN_REQUIRED') alert(err.message || 'Could not add to cart');
+    });
+    navigate('/cart');
   };
 
   const handleReviewSubmit = async (e) => {
@@ -439,9 +445,10 @@ const ProductDetailPage = () => {
             {product.stock > 0 && (
               <button
                 onClick={handleBuyNow}
-                className="bg-emerald-600 text-white py-3.5 px-6 rounded-full font-semibold text-sm hover:bg-emerald-700 transition active:scale-95"
+                disabled={buying}
+                className="bg-emerald-600 text-white py-3.5 px-6 rounded-full font-semibold text-sm hover:bg-emerald-500 transition active:scale-95 disabled:opacity-60"
               >
-                Buy Now
+                {buying ? 'Opening Cart...' : 'Buy Now'}
               </button>
             )}
           </div>
